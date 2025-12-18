@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi ACHMAD TOHA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .container {
+            max-width: 1100px;
+        }
+        .shadow-custom {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Status Loading -->
+    <div id="loading-state" class="flex justify-center items-center h-screen">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-500 mx-auto mb-3"></div>
+            <p id="status-text" class="text-gray-600 mt-4">Menghubungkan ke database...</p>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <div id="app-content" class="container mx-auto hidden">
+        <header class="text-center mb-10 p-5 bg-white rounded-xl shadow-custom">
+            <h1 class="text-3xl font-extrabold text-indigo-600 mb-2">Absensi ACHMAD TOHA</h1>
+            <p class="text-gray-500 text-sm" id="user-id-display">Memuat ID...</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Kolom Input -->
+            <div class="lg:col-span-1 space-y-8">
+                <!-- Form Absensi -->
+                <div class="bg-white p-6 rounded-xl shadow-custom">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Catatan Absensi Kerja</h2>
+                    <form id="absensiForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
+                            <input type="date" id="absensiDate" required class="w-full p-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg cursor-pointer">
+                                <input type="radio" name="absensiType" value="hadir" required class="form-radio text-green-600">
+                                <span class="ml-3 text-sm font-medium text-green-700">Hadir Penuh</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg cursor-pointer">
+                                <input type="radio" name="absensiType" value="setengah_hari" class="form-radio text-yellow-600">
+                                <span class="ml-3 text-sm font-medium text-yellow-700">Setengah Hari</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg cursor-pointer">
+                                <input type="radio" name="absensiType" value="tidak_hadir" class="form-radio text-red-600">
+                                <span class="ml-3 text-sm font-medium text-red-700">Tidak Hadir</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Lembur</label>
+                            <input type="number" id="overtimeHours" value="0" min="0" step="0.5" class="w-full p-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <label class="flex items-center p-3 bg-purple-50 border border-purple-200 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="isSunday" class="form-checkbox text-purple-600">
+                            <span class="ml-3 text-sm font-medium text-purple-700">Hari Minggu?</span>
+                        </label>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-700">Simpan Absensi</button>
+                    </form>
+                </div>
+
+                <!-- Form Kasbon -->
+                <div class="bg-white p-6 rounded-xl shadow-custom">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Catatan Kasbon</h2>
+                    <form id="kasbonForm" class="space-y-4">
+                        <input type="date" id="kasbonDate" required class="w-full p-2 border rounded-lg">
+                        <input type="number" id="kasbonAmount" placeholder="Jumlah Rp" required class="w-full p-2 border rounded-lg">
+                        <button type="submit" class="w-full bg-red-600 text-white py-2 rounded-lg font-bold hover:bg-red-700">Simpan Kasbon</button>
+                    </form>
+                </div>
+
+                <!-- Konfigurasi -->
+                <div class="bg-white p-6 rounded-xl shadow-custom">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Rate Gaji</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase">Gaji Pokok Harian</label>
+                            <input type="number" id="dailyBaseWageInput" class="w-full p-2 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase">Lembur</label>
+                            <input type="number" id="overtimeHourlyRateInput" class="w-full p-2 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase">Bonus Hari Minggu</label>
+                            <input type="number" id="sundayBonusWageInput" class="w-full p-2 border rounded-lg">
+                        </div>
+                        <button id="saveConfigBtn" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700">Update Rate</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Laporan -->
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white p-6 rounded-xl shadow-custom">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Rekapitulasi Gaji Bulanan</h2>
+                    <div id="salary-report-container" class="space-y-4"></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-custom">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Detail Absensi & Kasbon</h2>
+                    <div id="kasbon-list" class="mb-6"></div>
+                    <div id="attendance-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-xl max-w-sm w-full shadow-2xl">
+            <h3 id="modal-title" class="font-bold text-lg text-indigo-700 mb-2"></h3>
+            <p id="modal-message" class="text-gray-600 mb-6 text-sm"></p>
+            <div id="modal-close-button-only" class="flex justify-end">
+                <button id="close-modal-btn" class="px-6 py-2 bg-indigo-600 text-white rounded-lg">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- KONFIGURASI FIREBASE ACHMAD TOHA ---
+        const myLocalConfig = {
+            apiKey: "AIzaSyCvx_MeU43fnoxX2C4FbCVUmtahouwVF8E",
+            authDomain: "absensiachmadtoha.firebaseapp.com",
+            projectId: "absensiachmadtoha",
+            storageBucket: "absensiachmadtoha.firebasestorage.app",
+            messagingSenderId: "728127434246",
+            appId: "1:728127434246:web:791c40e93c37e2b48c5d87"
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : myLocalConfig;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'absensi-achmad-toha';
+        
+        let db, auth;
+        let currentUserId = null;
+        let monthlyAttendanceData = {};
+        let cashAdvanceData = {};
+        let config = { dailyBaseWage: 200000, overtimeHourlyRate: 25000, sundayBonusWage: 50000 };
+
+        const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        
+        const showModal = (title, msg) => {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = msg;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        };
+
+        const hideModal = () => document.getElementById('custom-modal').classList.add('hidden');
+
+        const updateGajiDisplay = () => {
+            const reportCont = document.getElementById('salary-report-container');
+            const detailCont = document.getElementById('attendance-list');
+            if(!reportCont || !detailCont) return;
+            
+            reportCont.innerHTML = '';
+            detailCont.innerHTML = '';
+
+            const allMonths = new Set([...Object.keys(monthlyAttendanceData), ...Object.keys(cashAdvanceData)]);
+            const sortedMonths = Array.from(allMonths).sort().reverse();
+
+            if (sortedMonths.length === 0) {
+                reportCont.innerHTML = '<p class="text-gray-400 italic text-center py-4">Belum ada data tersedia.</p>';
+                return;
+            }
+
+            sortedMonths.forEach(mKey => {
+                const att = monthlyAttendanceData[mKey] || [];
+                const cash = cashAdvanceData[mKey] || [];
+                const mName = new Date(mKey + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+                let sum = { base: 0, ovt: 0, sun: 0 };
+                
+                let tableHtml = `<div class="mb-8"><h3 class="font-bold text-gray-700 mb-2">${mName} (Detail)</h3><table class="w-full text-xs text-left border"><thead><tr class="bg-gray-100">
+                    <th class="p-2 border">Tgl</th><th class="p-2 border">Tipe</th><th class="p-2 border text-right">Net Harian</th></tr></thead><tbody>`;
+
+                att.sort((a,b) => b.date.localeCompare(a.date)).forEach(r => {
+                    let dBase = 0, dOvt = (r.overtimeHours || 0) * config.overtimeHourlyRate, dSun = (r.isSunday && r.type !== 'tidak_hadir') ? config.sundayBonusWage : 0;
+                    
+                    if (r.type === 'hadir') { dBase = config.dailyBaseWage; }
+                    else if (r.type === 'setengah_hari') { dBase = config.dailyBaseWage * 0.5; }
+
+                    sum.base += dBase; sum.ovt += dOvt; sum.sun += dSun;
+                    const net = dBase + dOvt + dSun;
+                    tableHtml += `<tr><td class="p-2 border">${r.date}</td><td class="p-2 border">${r.type}</td><td class="p-2 border text-right font-bold">${formatRupiah(net)}</td></tr>`;
+                });
+
+                const totalKasbon = cash.reduce((s, c) => s + c.amount, 0);
+                const bruto = sum.base + sum.ovt + sum.sun;
+                const final = bruto - totalKasbon;
+
+                reportCont.innerHTML += `
+                    <div class="p-4 border rounded-xl bg-gray-50">
+                        <div class="flex justify-between items-center border-b pb-2 mb-2">
+                            <span class="font-bold text-indigo-600">${mName}</span>
+                            <span class="text-xl font-black text-indigo-800">${formatRupiah(final)}</span>
+                        </div>
+                        <div class="text-xs space-y-1 text-gray-500">
+                            <div class="flex justify-between"><span>Bruto:</span><span>${formatRupiah(bruto)}</span></div>
+                            <div class="flex justify-between text-red-500 font-medium"><span>Kasbon:</span><span>-${formatRupiah(totalKasbon)}</span></div>
+                        </div>
+                    </div>
+                `;
+                detailCont.innerHTML += tableHtml + `</tbody></table></div>`;
+            });
+        };
+
+        const updateCashDisplay = () => {
+            const cont = document.getElementById('kasbon-list');
+            if(!cont) return;
+            cont.innerHTML = '<h3 class="font-bold text-gray-700 mb-2 text-sm">Daftar Kasbon</h3>';
+            Object.keys(cashAdvanceData).sort().reverse().forEach(mk => {
+                cashAdvanceData[mk].forEach(c => {
+                    cont.innerHTML += `<div class="flex justify-between text-xs p-2 border-b"><span>${c.date}</span><span class="text-red-600 font-bold">${formatRupiah(c.amount)}</span></div>`;
+                });
+            });
+        };
+
+        const setupListeners = () => {
+            const pathBase = `artifacts/${appId}/users/${currentUserId}`;
+            
+            onSnapshot(collection(db, `${pathBase}/attendance`), (snap) => {
+                monthlyAttendanceData = {};
+                snap.forEach(d => {
+                    const data = d.data();
+                    const m = data.date.substring(0, 7);
+                    if (!monthlyAttendanceData[m]) monthlyAttendanceData[m] = [];
+                    monthlyAttendanceData[m].push(data);
+                });
+                updateGajiDisplay();
+            });
+
+            onSnapshot(collection(db, `${pathBase}/cash_advances`), (snap) => {
+                cashAdvanceData = {};
+                snap.forEach(d => {
+                    const data = d.data();
+                    const m = data.date.substring(0, 7);
+                    if (!cashAdvanceData[m]) cashAdvanceData[m] = [];
+                    cashAdvanceData[m].push({ id: d.id, ...data });
+                });
+                updateCashDisplay();
+                updateGajiDisplay();
+            });
+
+            onSnapshot(doc(db, `${pathBase}/config`, 'current'), (snap) => {
+                if (snap.exists()) {
+                    config = { ...config, ...snap.data() };
+                    document.getElementById('dailyBaseWageInput').value = config.dailyBaseWage;
+                    document.getElementById('overtimeHourlyRateInput').value = config.overtimeHourlyRate;
+                    document.getElementById('sundayBonusWageInput').value = config.sundayBonusWage;
+                    updateGajiDisplay();
+                }
+            });
+        };
+
+        document.getElementById('absensiForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const date = document.getElementById('absensiDate').value;
+            const type = document.querySelector('input[name="absensiType"]:checked')?.value;
+            const ovt = parseFloat(document.getElementById('overtimeHours').value) || 0;
+            const sun = document.getElementById('isSunday').checked;
+            try {
+                await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/attendance`, date), { date, type, overtimeHours: ovt, isSunday: sun });
+                showModal('Sukses', 'Data tersimpan.');
+            } catch (err) {
+                console.error(err);
+                showModal('Error', 'Gagal menyimpan. Cek Rules Firestore.');
+            }
+        };
+
+        document.getElementById('kasbonForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const date = document.getElementById('kasbonDate').value;
+            const amount = parseInt(document.getElementById('kasbonAmount').value);
+            await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/cash_advances`, `${date}_${Date.now()}`), { date, amount });
+            showModal('Sukses', 'Kasbon tersimpan.');
+            e.target.reset();
+        };
+
+        document.getElementById('saveConfigBtn').onclick = async () => {
+            const update = {
+                dailyBaseWage: parseInt(document.getElementById('dailyBaseWageInput').value),
+                overtimeHourlyRate: parseInt(document.getElementById('overtimeHourlyRateInput').value),
+                sundayBonusWage: parseInt(document.getElementById('sundayBonusWageInput').value)
+            };
+            await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/config`, 'current'), update, { merge: true });
+            showModal('Update', 'Rate gaji diperbarui.');
+        };
+
+        document.getElementById('close-modal-btn').onclick = hideModal;
+
+        const init = async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUserId = user.uid;
+                        document.getElementById('loading-state').classList.add('hidden');
+                        document.getElementById('app-content').classList.remove('hidden');
+                        document.getElementById('user-id-display').textContent = `ID Aktif: ${user.uid}`;
+                        setupListeners();
+                    }
+                });
+
+                await signInAnonymously(auth);
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('absensiDate').value = today;
+                document.getElementById('kasbonDate').value = today;
+            } catch (error) {
+                console.error(error);
+                document.getElementById('status-text').innerHTML = `<span class="text-red-600">Gagal Koneksi!<br>Pastikan Auth Anonymous aktif di Firebase.</span>`;
+            }
+        };
+
+        init();
+    </script>
+</body>
+</html>
+
