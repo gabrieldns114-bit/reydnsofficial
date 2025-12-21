@@ -3,157 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ACHMAD TOHA | Cloud Attendance</title>
+    <title>ACHMAD TOHA | Pro Cloud</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
         
-        :root {
-            --primary: #8b5cf6;
-            --secondary: #ec4899;
-            --accent: #06b6d4;
-            --danger: #f43f5e;
-            --dark-bg: #0f172a;
-        }
-
         body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--dark-bg);
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0, transparent 50%), 
-                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.1) 0, transparent 50%);
-            color: #f1f5f9;
-            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            touch-action: manipulation; /* Optimasi sentuhan mobile */
         }
 
-        .glass-neon {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .neo-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
         }
 
-        .glow-button {
-            transition: all 0.2s ease;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            background-size: 200% auto;
-            cursor: pointer;
+        .btn-action {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            cursor: pointer !important;
+            position: relative;
+            z-index: 50; /* Pastikan di atas */
         }
 
-        .glow-button:active {
-            transform: scale(0.95);
-            opacity: 0.8;
+        .btn-action:active {
+            transform: scale(0.96);
+            filter: brightness(0.8);
         }
 
-        input[type="radio"]:checked + div {
-            border-color: var(--primary);
-            background: rgba(139, 92, 246, 0.15);
+        input, select, button {
+            pointer-events: auto !important;
         }
 
         .hidden { display: none !important; }
+
+        /* Mencegah zoom otomatis di iPhone saat klik input */
+        @media screen and (max-width: 768px) {
+            input { font-size: 16px !important; }
+        }
     </style>
 </head>
-<body class="pb-20">
+<body class="min-h-screen pb-24">
 
-    <header class="p-6 sticky top-0 z-50 glass-neon mb-8">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-600 to-pink-600 flex items-center justify-center">
-                    <span class="font-bold text-white">AT</span>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400">ACHMAD TOHA</h1>
-                    <p class="text-[9px] font-medium tracking-[0.3em] text-cyan-400 uppercase">Cloud Database v2.5</p>
+    <!-- Header -->
+    <header class="p-6 border-b border-white/5 bg-slate-950/50 sticky top-0 z-[100]">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-white">ACHMAD TOHA</h1>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Database Aktif</span>
                 </div>
             </div>
-            <div id="status-badge" class="px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">
-                SYNCED
+            <div id="connection-status" class="text-[10px] font-bold bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                CONNECTED
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-5 space-y-6">
-            <div class="glass-neon p-8 rounded-[2.5rem]">
-                <h2 class="text-lg font-semibold mb-6 text-violet-300">Data Kehadiran Baru</h2>
-
-                <form id="absensiForm" class="space-y-6">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-2">Tanggal</label>
-                        <input type="date" id="absensiDate" required class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl p-4 text-white outline-none">
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-3">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="absensiType" value="hadir" checked class="hidden peer">
-                            <div class="p-4 rounded-2xl border border-slate-700 bg-slate-800/30 flex justify-between items-center">
-                                <span class="text-sm font-medium">Hadir Penuh</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="absensiType" value="setengah_hari" class="hidden peer">
-                            <div class="p-4 rounded-2xl border border-slate-700 bg-slate-800/30 flex justify-between items-center">
-                                <span class="text-sm font-medium">Setengah Hari</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="absensiType" value="tidak_hadir" class="hidden peer">
-                            <div class="p-4 rounded-2xl border border-slate-700 bg-slate-800/30 flex justify-between items-center">
-                                <span class="text-sm font-medium text-rose-400">Tidak Hadir / Izin</span>
-                            </div>
-                        </label>
-                    </div>
-
-                    <div id="additionalOptions" class="grid grid-cols-2 gap-4">
-                        <div class="bg-slate-800/30 p-4 rounded-2xl border border-slate-700">
-                            <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">Lembur (Jam)</label>
-                            <input type="number" id="overtimeHours" value="0" step="0.5" class="w-full bg-transparent text-xl font-bold text-violet-400 outline-none">
-                        </div>
-                        <label class="bg-slate-800/30 p-4 rounded-2xl border border-slate-700 flex items-center gap-3 cursor-pointer">
-                            <input type="checkbox" id="isSunday" class="w-5 h-5 accent-violet-500">
-                            <span class="text-[9px] font-bold text-slate-400 uppercase">Minggu</span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="w-full py-5 rounded-2xl glow-button font-bold text-sm uppercase tracking-widest text-white">Simpan Data</button>
-                </form>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-                <button id="btn-toggle-kasbon" class="glass-neon p-6 rounded-3xl text-rose-400 font-bold text-xs uppercase text-center border-rose-500/20">Input Kasbon</button>
-                <button id="btn-toggle-config" class="glass-neon p-6 rounded-3xl text-cyan-400 font-bold text-xs uppercase text-center border-cyan-500/20">Tetapan Gaji</button>
-            </div>
+    <main class="max-w-4xl mx-auto p-4 space-y-6">
+        
+        <!-- Form Utama -->
+        <section class="neo-card p-6 rounded-[2rem] space-y-6">
+            <h2 class="text-sm font-bold text-slate-400 uppercase tracking-tighter">Input Absensi Harian</h2>
             
-            <div id="kasbon-form" class="hidden glass-neon p-6 rounded-3xl space-y-4">
-                <input type="date" id="kasbonDate" class="w-full bg-slate-800 p-4 rounded-xl text-white border border-slate-700">
-                <input type="number" id="kasbonAmount" placeholder="Jumlah Rp" class="w-full bg-slate-800 p-4 rounded-xl text-white border border-slate-700">
-                <button id="btn-submit-kasbon" class="w-full bg-rose-600 p-4 rounded-xl font-bold text-xs uppercase text-white">Simpan Kasbon</button>
-            </div>
-
-            <div id="config-form" class="hidden glass-neon p-6 rounded-3xl space-y-4">
-                <div class="grid gap-3">
-                    <input type="number" id="dailyBaseWageInput" placeholder="Gaji Harian" class="bg-slate-800 p-3 rounded-xl text-white border border-slate-700">
-                    <input type="number" id="overtimeHourlyRateInput" placeholder="Rate Lembur" class="bg-slate-800 p-3 rounded-xl text-white border border-slate-700">
-                    <input type="number" id="sundayBonusWageInput" placeholder="Bonus Minggu" class="bg-slate-800 p-3 rounded-xl text-white border border-slate-700">
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500 block mb-2 px-1">TANGGAL KERJA</label>
+                    <input type="date" id="absensiDate" class="w-full bg-slate-900 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-violet-500 transition-all">
                 </div>
-                <button id="saveConfigBtn" class="w-full bg-cyan-600 p-4 rounded-xl font-bold text-xs uppercase text-white">Update Gaji</button>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <label class="btn-action">
+                        <input type="radio" name="absensiType" value="hadir" checked class="hidden peer">
+                        <div class="p-4 rounded-2xl border border-white/10 bg-white/5 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 transition-all">
+                            <span class="text-sm font-semibold">Hadir Penuh</span>
+                        </div>
+                    </label>
+                    <label class="btn-action">
+                        <input type="radio" name="absensiType" value="setengah_hari" class="hidden peer">
+                        <div class="p-4 rounded-2xl border border-white/10 bg-white/5 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 transition-all">
+                            <span class="text-sm font-semibold">Setengah Hari</span>
+                        </div>
+                    </label>
+                    <label class="btn-action">
+                        <input type="radio" name="absensiType" value="tidak_hadir" class="hidden peer">
+                        <div class="p-4 rounded-2xl border border-white/10 bg-white/5 peer-checked:border-rose-500 peer-checked:bg-rose-500/10 transition-all text-rose-400">
+                            <span class="text-sm font-semibold">Izin / Tidak Hadir</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <label class="text-[9px] font-bold text-slate-500 block mb-1">LEMBUR (JAM)</label>
+                        <input type="number" id="overtimeHours" value="0" class="w-full bg-transparent text-xl font-bold text-violet-400 outline-none">
+                    </div>
+                    <label class="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-center justify-center gap-3 btn-action">
+                        <input type="checkbox" id="isSunday" class="w-5 h-5 accent-violet-500">
+                        <span class="text-[10px] font-bold text-slate-400">MINGGU</span>
+                    </label>
+                </div>
+
+                <button id="btn-submit-absensi" class="w-full py-5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-sm uppercase tracking-widest shadow-xl shadow-violet-900/20 btn-action">
+                    Simpan Data Kehadiran
+                </button>
             </div>
+        </section>
+
+        <!-- Tombol Tambahan -->
+        <div class="grid grid-cols-2 gap-4">
+            <button id="toggle-kasbon" class="neo-card p-5 rounded-3xl text-rose-400 font-bold text-xs uppercase btn-action border-rose-500/20">Input Kasbon</button>
+            <button id="toggle-config" class="neo-card p-5 rounded-3xl text-cyan-400 font-bold text-xs uppercase btn-action border-cyan-500/20">Pengaturan Gaji</button>
         </div>
 
-        <div class="lg:col-span-7 space-y-6">
-            <div id="salary-summary" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-            <div class="glass-neon rounded-[2.5rem] overflow-hidden">
-                <div id="activity-log" class="divide-y divide-slate-800/50 max-h-[600px] overflow-y-auto"></div>
-            </div>
+        <!-- Form Kasbon Hidden -->
+        <div id="form-kasbon" class="hidden neo-card p-6 rounded-3xl space-y-4">
+            <input type="date" id="kasbonDate" class="w-full bg-slate-900 border border-white/10 rounded-xl p-4 text-white">
+            <input type="number" id="kasbonAmount" placeholder="Jumlah Kasbon Rp" class="w-full bg-slate-900 border border-white/10 rounded-xl p-4 text-white">
+            <button id="btn-save-kasbon" class="w-full py-4 rounded-xl bg-rose-600 text-white font-bold text-xs uppercase btn-action">Konfirmasi Kasbon</button>
         </div>
+
+        <!-- Form Config Hidden -->
+        <div id="form-config" class="hidden neo-card p-6 rounded-3xl space-y-4">
+            <div class="space-y-3">
+                <input type="number" id="cfg-daily" placeholder="Gaji Harian" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-white">
+                <input type="number" id="cfg-overtime" placeholder="Rate Lembur" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-white">
+                <input type="number" id="cfg-sunday" placeholder="Bonus Minggu" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-white">
+            </div>
+            <button id="btn-save-config" class="w-full py-4 rounded-xl bg-cyan-600 text-white font-bold text-xs uppercase btn-action">Update Tetapan</button>
+        </div>
+
+        <!-- Ringkasan Gaji -->
+        <div id="summary-container" class="grid gap-4"></div>
+
+        <!-- Log Aktifitas -->
+        <div class="neo-card rounded-[2rem] overflow-hidden">
+            <div id="log-container" class="divide-y divide-white/5 max-h-96 overflow-y-auto"></div>
+        </div>
+
     </main>
 
-    <div id="pin-modal" class="fixed inset-0 bg-slate-950/90 hidden flex items-center justify-center z-[1000] backdrop-blur-xl">
-        <div class="max-w-xs w-full text-center p-4">
-            <h3 class="text-xl font-bold mb-2">PIN ADMIN</h3>
-            <input type="password" id="adminPinInput" maxlength="4" class="w-full bg-transparent border-b-2 border-slate-800 text-center text-4xl font-bold text-white mb-8 outline-none">
-            <div class="flex gap-4">
-                <button id="btn-cancel-pin" class="flex-1 py-4 text-slate-500 text-xs font-bold uppercase">Batal</button>
-                <button id="confirm-pin-btn" class="flex-1 py-4 bg-violet-600 rounded-xl text-white text-xs font-bold uppercase">Masuk</button>
+    <!-- Modal PIN -->
+    <div id="modal-pin" class="fixed inset-0 bg-slate-950/95 hidden flex items-center justify-center z-[1000] p-6 backdrop-blur-sm">
+        <div class="w-full max-w-sm text-center">
+            <h3 class="text-xl font-bold mb-6">OTORISASI ADMIN</h3>
+            <input type="password" id="pin-input" maxlength="4" placeholder="••••" class="w-full bg-transparent border-b-2 border-white/20 text-center text-5xl font-bold tracking-[1em] mb-10 outline-none focus:border-violet-500 pb-2">
+            <div class="grid grid-cols-2 gap-4">
+                <button id="pin-cancel" class="py-4 text-slate-500 font-bold uppercase text-xs btn-action">Batal</button>
+                <button id="pin-confirm" class="py-4 bg-violet-600 rounded-2xl text-white font-bold uppercase text-xs btn-action">Verifikasi</button>
             </div>
         </div>
     </div>
@@ -164,69 +167,91 @@
         import { getFirestore, collection, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
         const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'toha-cloud-v2';
-        const ADMIN_PIN = "1824";
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'toha-pro-app';
+        const SECRET = "1824";
 
-        let db, auth, userId, pendingTask = null;
-        let attendance = [], cashAdvances = [], config = { dailyBaseWage: 200000, overtimeHourlyRate: 25000, sundayBonusWage: 50000 };
+        let db, auth, currentUid;
+        let dataAtt = [], dataCash = [], config = { daily: 200000, overtime: 25000, sunday: 50000 };
+        let activeTask = null;
 
-        const formatIDR = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
-        
-        const renderData = () => {
-            const summaryCont = document.getElementById('salary-summary');
-            const logCont = document.getElementById('activity-log');
-            if(!summaryCont || !logCont) return;
-            
-            summaryCont.innerHTML = '';
+        const formatCurrency = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+
+        // UI Helpers
+        const safeClick = (id, fn) => {
+            const el = document.getElementById(id);
+            if (el) {
+                // Gunakan pointerdown untuk respon lebih cepat di mobile
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    fn(e);
+                });
+            }
+        };
+
+        const render = () => {
+            const sumCont = document.getElementById('summary-container');
+            const logCont = document.getElementById('log-container');
+            if (!sumCont || !logCont) return;
+
+            sumCont.innerHTML = '';
             logCont.innerHTML = '';
 
-            const months = {};
-            attendance.forEach(a => {
-                const mk = a.date.substring(0, 7);
-                if(!months[mk]) months[mk] = { bruto: 0, kasbon: 0, items: [] };
+            const stats = {};
+            dataAtt.forEach(a => {
+                const mo = a.date.substring(0, 7);
+                if (!stats[mo]) stats[mo] = { bruto: 0, kasbon: 0, logs: [] };
                 let val = 0;
-                if(a.type === 'hadir') val = config.dailyBaseWage;
-                else if(a.type === 'setengah_hari') val = config.dailyBaseWage * 0.5;
-                if(a.type !== 'tidak_hadir') {
-                    val += (a.overtimeHours || 0) * config.overtimeHourlyRate;
-                    if(a.isSunday) val += config.sundayBonusWage;
+                if (a.type === 'hadir') val = config.daily;
+                else if (a.type === 'setengah_hari') val = config.daily * 0.5;
+                if (a.type !== 'tidak_hadir') {
+                    val += (a.overtimeHours || 0) * config.overtime;
+                    if (a.isSunday) val += config.sunday;
                 }
-                months[mk].bruto += val;
-                months[mk].items.push({...a, calculated: val, cat: 'att'});
+                stats[mo].bruto += val;
+                stats[mo].logs.push({...a, calc: val, tag: 'ATT'});
             });
 
-            cashAdvances.forEach(c => {
-                const mk = c.date.substring(0, 7);
-                if(!months[mk]) months[mk] = { bruto: 0, kasbon: 0, items: [] };
-                months[mk].kasbon += c.amount;
-                months[mk].items.push({...c, cat: 'cash'});
+            dataCash.forEach(c => {
+                const mo = c.date.substring(0, 7);
+                if (!stats[mo]) stats[mo] = { bruto: 0, kasbon: 0, logs: [] };
+                stats[mo].kasbon += c.amount;
+                stats[mo].logs.push({...c, tag: 'CASH'});
             });
 
-            Object.keys(months).sort().reverse().forEach(mk => {
-                const m = months[mk];
-                summaryCont.innerHTML += `
-                    <div class="glass-neon p-6 rounded-3xl border-l-4 border-violet-500">
-                        <p class="text-[10px] text-slate-500 uppercase font-bold">${mk}</p>
-                        <h4 class="text-2xl font-bold">${formatIDR(m.bruto - m.kasbon)}</h4>
-                        <div class="flex gap-2 mt-2 text-[10px] font-bold">
-                            <span class="text-emerald-400">BRUTO: ${formatIDR(m.bruto)}</span>
-                            <span class="text-rose-400">KASBON: ${formatIDR(m.kasbon)}</span>
+            Object.keys(stats).sort().reverse().forEach(mo => {
+                const s = stats[mo];
+                sumCont.innerHTML += `
+                    <div class="neo-card p-6 rounded-3xl border-l-4 border-violet-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">${mo}</span>
+                            <span class="text-xs font-bold text-emerald-400">${formatCurrency(s.bruto - s.kasbon)}</span>
+                        </div>
+                        <h4 class="text-2xl font-extrabold">${formatCurrency(s.bruto - s.kasbon)}</h4>
+                        <div class="mt-3 flex gap-4 border-t border-white/5 pt-3 text-[10px] font-bold">
+                            <div class="text-slate-400">BRUTO <p class="text-white">${formatCurrency(s.bruto)}</p></div>
+                            <div class="text-slate-400">KASBON <p class="text-rose-400">${formatCurrency(s.kasbon)}</p></div>
                         </div>
                     </div>
                 `;
-                m.items.sort((a,b) => b.date.localeCompare(a.date)).forEach(item => {
-                    const isAtt = item.cat === 'att';
+
+                s.logs.sort((a,b) => b.date.localeCompare(a.date)).forEach(item => {
+                    const isAtt = item.tag === 'ATT';
                     logCont.innerHTML += `
-                        <div class="p-4 flex justify-between items-center">
-                            <div>
-                                <p class="text-xs font-bold">${item.date} - ${isAtt ? item.type.toUpperCase() : 'KASBON'}</p>
-                                <p class="text-[10px] text-slate-500">${isAtt ? item.overtimeHours + ' jam lembur' : 'Pinjaman'}</p>
+                        <div class="p-4 flex justify-between items-center group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[10px] font-bold ${isAtt ? 'text-violet-400' : 'text-rose-400'}">
+                                    ${isAtt ? 'A' : 'K'}
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">${item.date}</p>
+                                    <p class="text-[9px] text-slate-500 uppercase">${isAtt ? item.type : 'Kasbon'}</p>
+                                </div>
                             </div>
                             <div class="flex items-center gap-4">
-                                <span class="text-sm font-bold ${isAtt ? 'text-violet-400' : 'text-rose-400'}">
-                                    ${isAtt ? formatIDR(item.calculated) : '-' + formatIDR(item.amount)}
+                                <span class="text-sm font-bold ${isAtt ? 'text-white' : 'text-rose-500'}">
+                                    ${isAtt ? formatCurrency(item.calc) : '-' + formatCurrency(item.amount)}
                                 </span>
-                                <button onclick="window.delItem('${isAtt ? 'attendance' : 'cash_advances'}', '${isAtt ? item.date : item.id}')" class="text-rose-500 text-xs font-bold">Hapus</button>
+                                <button onclick="window.requestDelete('${isAtt ? 'attendance' : 'cash_advances'}', '${isAtt ? item.date : item.id}')" class="text-[10px] font-bold text-slate-600 hover:text-rose-500 transition-colors uppercase btn-action p-2">Hapus</button>
                             </div>
                         </div>
                     `;
@@ -234,129 +259,107 @@
             });
         };
 
-        // --- GLOBAL FUNCTIONS ---
-        window.toggleSection = (id) => {
-            const el = document.getElementById(id);
-            if(el) el.classList.toggle('hidden');
+        const askPin = (task) => {
+            activeTask = task;
+            document.getElementById('modal-pin').classList.remove('hidden');
+            document.getElementById('pin-input').focus();
         };
 
-        window.delItem = (coll, id) => {
-            pendingTask = async () => {
-                await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, coll, id));
-            };
-            document.getElementById('pin-modal').classList.remove('hidden');
+        window.requestDelete = (coll, id) => {
+            askPin(async () => {
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUid, coll, id));
+            });
         };
 
-        // --- EVENT LISTENERS ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const btnKasbon = document.getElementById('btn-toggle-kasbon');
-            const btnConfig = document.getElementById('btn-toggle-config');
-            const btnCancelPin = document.getElementById('btn-cancel-pin');
-            const btnConfirmPin = document.getElementById('confirm-pin-btn');
-            const btnSubmitKasbon = document.getElementById('btn-submit-kasbon');
-            const btnSaveConfig = document.getElementById('saveConfigBtn');
-            const formAbsensi = document.getElementById('absensiForm');
-
-            if(btnKasbon) btnKasbon.onclick = () => window.toggleSection('kasbon-form');
-            if(btnConfig) btnConfig.onclick = () => window.toggleSection('config-form');
-            
-            if(btnCancelPin) btnCancelPin.onclick = () => {
-                document.getElementById('pin-modal').classList.add('hidden');
-                document.getElementById('adminPinInput').value = '';
-                pendingTask = null;
-            };
-
-            if(btnConfirmPin) btnConfirmPin.onclick = () => {
-                if(document.getElementById('adminPinInput').value === ADMIN_PIN) {
-                    if(pendingTask) pendingTask();
-                    document.getElementById('pin-modal').classList.add('hidden');
-                    document.getElementById('adminPinInput').value = '';
-                } else {
-                    alert('PIN SALAH');
-                }
-            };
-
-            if(formAbsensi) {
-                formAbsensi.onsubmit = (e) => {
-                    e.preventDefault();
-                    const date = document.getElementById('absensiDate').value;
-                    const type = document.querySelector('input[name="absensiType"]:checked').value;
-                    const data = {
-                        date, type,
-                        overtimeHours: parseFloat(document.getElementById('overtimeHours').value) || 0,
-                        isSunday: document.getElementById('isSunday').checked
-                    };
-                    pendingTask = async () => {
-                        await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'attendance', date), data);
-                    };
-                    document.getElementById('pin-modal').classList.remove('hidden');
-                };
-            }
-
-            if(btnSubmitKasbon) {
-                btnSubmitKasbon.onclick = () => {
-                    const amount = parseInt(document.getElementById('kasbonAmount').value);
-                    if(!amount) return;
-                    const id = 'c_' + Date.now();
-                    const data = { id, amount, date: document.getElementById('kasbonDate').value };
-                    pendingTask = async () => {
-                        await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'cash_advances', id), data);
-                        window.toggleSection('kasbon-form');
-                    };
-                    document.getElementById('pin-modal').classList.remove('hidden');
-                };
-            }
-
-            if(btnSaveConfig) {
-                btnSaveConfig.onclick = () => {
-                    const data = {
-                        dailyBaseWage: parseInt(document.getElementById('dailyBaseWageInput').value),
-                        overtimeHourlyRate: parseInt(document.getElementById('overtimeHourlyRateInput').value),
-                        sundayBonusWage: parseInt(document.getElementById('sundayBonusWageInput').value)
-                    };
-                    pendingTask = async () => {
-                        await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'config', 'current'), data);
-                        window.toggleSection('config-form');
-                    };
-                    document.getElementById('pin-modal').classList.remove('hidden');
-                };
-            }
-        });
-
-        const initFirebase = async () => {
+        const init = async () => {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
             auth = getAuth(app);
             await signInAnonymously(auth);
+
             onAuthStateChanged(auth, (user) => {
-                if(user) {
-                    userId = user.uid;
-                    const path = `artifacts/${appId}/users/${userId}`;
-                    onSnapshot(collection(db, path, 'attendance'), s => { 
-                        attendance = s.docs.map(d => d.data()); 
-                        renderData(); 
-                    });
-                    onSnapshot(collection(db, path, 'cash_advances'), s => { 
-                        cashAdvances = s.docs.map(d => d.data()); 
-                        renderData(); 
-                    });
-                    onSnapshot(doc(db, path, 'config', 'current'), s => { 
-                        if(s.exists()) {
+                if (user) {
+                    currentUid = user.uid;
+                    const base = `artifacts/${appId}/users/${currentUid}`;
+                    
+                    onSnapshot(collection(db, base, 'attendance'), s => { dataAtt = s.docs.map(d => d.data()); render(); });
+                    onSnapshot(collection(db, base, 'cash_advances'), s => { dataCash = s.docs.map(d => d.data()); render(); });
+                    onSnapshot(doc(db, base, 'config', 'current'), s => {
+                        if (s.exists()) {
                             config = s.data();
-                            document.getElementById('dailyBaseWageInput').value = config.dailyBaseWage;
-                            document.getElementById('overtimeHourlyRateInput').value = config.overtimeHourlyRate;
-                            document.getElementById('sundayBonusWageInput').value = config.sundayBonusWage;
-                            renderData();
+                            document.getElementById('cfg-daily').value = config.daily;
+                            document.getElementById('cfg-overtime').value = config.overtime;
+                            document.getElementById('cfg-sunday').value = config.sunday;
                         }
+                        render();
                     });
                 }
             });
-            const now = new Date().toISOString().split('T')[0];
-            document.getElementById('absensiDate').value = now;
-            document.getElementById('kasbonDate').value = now;
+
+            // Handlers
+            safeClick('btn-submit-absensi', () => {
+                const date = document.getElementById('absensiDate').value;
+                const type = document.querySelector('input[name="absensiType"]:checked').value;
+                const data = {
+                    date, type,
+                    overtimeHours: parseFloat(document.getElementById('overtimeHours').value) || 0,
+                    isSunday: document.getElementById('isSunday').checked
+                };
+                askPin(async () => {
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUid, 'attendance', date), data);
+                });
+            });
+
+            safeClick('toggle-kasbon', () => document.getElementById('form-kasbon').classList.toggle('hidden'));
+            safeClick('toggle-config', () => document.getElementById('form-config').classList.toggle('hidden'));
+
+            safeClick('btn-save-kasbon', () => {
+                const amount = parseInt(document.getElementById('kasbonAmount').value);
+                if (!amount) return;
+                const id = 'c_' + Date.now();
+                const data = { id, amount, date: document.getElementById('kasbonDate').value };
+                askPin(async () => {
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUid, 'cash_advances', id), data);
+                    document.getElementById('form-kasbon').classList.add('hidden');
+                });
+            });
+
+            safeClick('btn-save-config', () => {
+                const data = {
+                    daily: parseInt(document.getElementById('cfg-daily').value),
+                    overtime: parseInt(document.getElementById('cfg-overtime').value),
+                    sunday: parseInt(document.getElementById('cfg-sunday').value)
+                };
+                askPin(async () => {
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUid, 'config', 'current'), data);
+                    document.getElementById('form-config').classList.add('hidden');
+                });
+            });
+
+            safeClick('pin-cancel', () => {
+                document.getElementById('modal-pin').classList.add('hidden');
+                document.getElementById('pin-input').value = '';
+            });
+
+            safeClick('pin-confirm', () => {
+                if (document.getElementById('pin-input').value === SECRET) {
+                    if (activeTask) activeTask();
+                    document.getElementById('modal-pin').classList.add('hidden');
+                    document.getElementById('pin-input').value = '';
+                } else {
+                    document.getElementById('pin-input').value = '';
+                    document.getElementById('pin-input').classList.add('border-rose-500');
+                    setTimeout(() => document.getElementById('pin-input').classList.remove('border-rose-500'), 500);
+                }
+            });
+
+            // Default dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('absensiDate').value = today;
+            document.getElementById('kasbonDate').value = today;
         };
 
-        initFirebase();
+        window.onload = init;
     </script>
 </body>
 </html>
