@@ -181,7 +181,7 @@
                         <input type="number" id="dailyBaseWageInput" class="w-full bg-slate-800 p-3 rounded-xl border border-slate-700 text-white text-sm">
                     </div>
                     <div class="flex flex-col gap-1">
-                        <label class="text-[9px] font-bold text-slate-500 uppercase ml-2">Lembur</label>
+                        <label class="text-[9px] font-bold text-slate-500 uppercase ml-2">Rate Lembur</label>
                         <input type="number" id="overtimeHourlyRateInput" class="w-full bg-slate-800 p-3 rounded-xl border border-slate-700 text-white text-sm">
                     </div>
                     <div class="flex flex-col gap-1">
@@ -239,21 +239,10 @@
             return ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getDay()];
         };
 
-        window.toggleSection = (id) => document.getElementById(id).classList.toggle('hidden');
-
-        // Logic UI for "Tidak Hadir" selection
-        document.querySelectorAll('input[name="absensiType"]').forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                const opt = document.getElementById('additionalOptions');
-                if(e.target.value === 'tidak_hadir') {
-                    opt.style.opacity = '0.3';
-                    opt.style.pointerEvents = 'none';
-                } else {
-                    opt.style.opacity = '1';
-                    opt.style.pointerEvents = 'auto';
-                }
-            });
-        });
+        window.toggleSection = (id) => {
+            const el = document.getElementById(id);
+            if(el) el.classList.toggle('hidden');
+        };
 
         const requestAccess = (task) => {
             pendingTask = task;
@@ -269,6 +258,8 @@
         const renderData = () => {
             const summaryCont = document.getElementById('salary-summary');
             const logCont = document.getElementById('activity-log');
+            if(!summaryCont || !logCont) return;
+            
             summaryCont.innerHTML = '';
             logCont.innerHTML = '';
 
@@ -407,6 +398,20 @@
             }
         };
 
+        // Logic UI for "Tidak Hadir" selection
+        document.querySelectorAll('input[name="absensiType"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const opt = document.getElementById('additionalOptions');
+                if(e.target.value === 'tidak_hadir') {
+                    opt.style.opacity = '0.3';
+                    opt.style.pointerEvents = 'none';
+                } else {
+                    opt.style.opacity = '1';
+                    opt.style.pointerEvents = 'auto';
+                }
+            });
+        });
+
         const init = async () => {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
@@ -417,14 +422,21 @@
                 if(user) {
                     userId = user.uid;
                     const path = `artifacts/${appId}/users/${userId}`;
-                    onSnapshot(collection(db, path, 'attendance'), s => { attendance = s.docs.map(d => d.data()); renderData(); });
-                    onSnapshot(collection(db, path, 'cash_advances'), s => { cashAdvances = s.docs.map(d => d.data()); renderData(); });
+                    onSnapshot(collection(db, path, 'attendance'), s => { 
+                        attendance = s.docs.map(d => d.data()); 
+                        renderData(); 
+                    });
+                    onSnapshot(collection(db, path, 'cash_advances'), s => { 
+                        cashAdvances = s.docs.map(d => d.data()); 
+                        renderData(); 
+                    });
                     onSnapshot(doc(db, path, 'config', 'current'), s => { 
                         if(s.exists()) {
                             config = s.data();
                             document.getElementById('dailyBaseWageInput').value = config.dailyBaseWage;
                             document.getElementById('overtimeHourlyRateInput').value = config.overtimeHourlyRate;
                             document.getElementById('sundayBonusWageInput').value = config.sundayBonusWage;
+                            renderData();
                         }
                     });
                 }
