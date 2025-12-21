@@ -3,317 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ACHMAD TOHA | Personal Management</title>
+    <title>TOHA PREMIUM HUB</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg-dark: #050505;
-            --card-bg: rgba(20, 20, 25, 0.8);
-            --border: rgba(255, 255, 255, 0.08);
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            -webkit-tap-highlight-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .bg-glow {
+        /* Abstract Background Decor */
+        .blob {
             position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(80px);
+            border-radius: 50%;
             z-index: -1;
+            opacity: 0.15;
             pointer-events: none;
         }
 
-        .tab-content { display: none; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
-        .tab-content.active { display: block; opacity: 1; transform: translateY(0); }
-
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
         }
 
-        .input-group input, .input-group select {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            color: white;
-            padding: 14px 18px;
-            border-radius: 16px;
+        .btn-press {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-press:active {
+            transform: scale(0.95);
+            filter: brightness(1.2);
+        }
+
+        .nav-item {
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            width: 20px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        input, select {
+            background: rgba(15, 23, 42, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            border-radius: 12px !important;
+            padding: 12px !important;
             width: 100%;
             outline: none;
-            transition: all 0.2s;
-            font-size: 0.95rem;
         }
 
-        .input-group input:focus {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        input:focus {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 2px var(--accent-glow);
         }
 
-        .btn-action {
-            background: var(--primary);
-            color: white;
-            font-weight: 700;
-            padding: 16px;
-            border-radius: 18px;
-            width: 100%;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border: none;
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .btn-action:active { transform: scale(0.96); opacity: 0.9; }
-
-        .nav-active {
-            color: var(--primary);
-            position: relative;
-        }
-
-        .nav-active::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            width: 4px;
-            height: 4px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-
-        .custom-checkbox {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            appearance: none;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            cursor: pointer;
-            position: relative;
-            transition: all 0.2s;
-        }
-
-        .custom-checkbox:checked {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .custom-checkbox:checked::after {
-            content: '✓';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-            border-radius: 32px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 150px;
-            height: 150px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            filter: blur(40px);
-        }
-        
-        .toast {
+        .custom-toast {
             position: fixed;
-            bottom: 100px;
+            top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(255,255,255,0.95);
-            color: #000;
+            z-index: 1000;
             padding: 12px 24px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            z-index: 200;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 12px;
+            background: white;
+            color: black;
+            font-weight: 600;
             display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
     </style>
 </head>
-<body class="pb-28">
-    <div class="bg-glow"></div>
-    <div id="toast" class="toast">Pesan berhasil dikirim</div>
+<body class="pb-32">
+    <div class="blob" style="top: -50px; left: -50px;"></div>
+    <div class="blob" style="bottom: -50px; right: -50px; background: #3b82f6;"></div>
+    
+    <div id="toast" class="custom-toast"></div>
 
-    <!-- Header -->
-    <header class="pt-8 px-6 mb-4">
-        <div class="max-w-md mx-auto flex justify-between items-end">
-            <div>
-                <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-[0.3em] mb-1">Worker Hub</p>
-                <h1 class="text-2xl font-extrabold tracking-tight">ACHMAD <span class="text-indigo-500">TOHA</span></h1>
-            </div>
-            <div class="bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-                <span class="text-[10px] font-bold text-white/60" id="current-date-display">...</span>
-            </div>
+    <!-- Header Section -->
+    <header class="p-6">
+        <div class="max-w-md mx-auto">
+            <p class="text-violet-400 text-[10px] font-extrabold uppercase tracking-[0.4em] mb-1">Management System</p>
+            <h1 class="text-3xl font-black tracking-tight">ACHMAD <span class="text-white/40">TOHA</span></h1>
         </div>
     </header>
 
-    <main class="max-w-md mx-auto p-5 space-y-6">
-        <!-- Dashboard Summary -->
-        <div class="stat-card p-7 shadow-2xl shadow-indigo-500/20">
-            <div class="flex justify-between items-start mb-6">
-                <div>
-                    <p class="text-xs font-bold text-white/70 uppercase tracking-widest mb-1 text-shadow">Gaji Bersih (Estimasi)</p>
-                    <h2 id="total-salary-display" class="text-4xl font-extrabold text-white tracking-tight">Rp 0</h2>
-                </div>
-                <div class="bg-black/20 p-2.5 rounded-2xl backdrop-blur-sm">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-white/10 rounded-2xl p-3">
-                    <p class="text-[9px] font-bold text-white/50 uppercase mb-0.5">Kehadiran</p>
-                    <p id="stat-attendance" class="text-sm font-bold text-white">0 Hari</p>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3">
-                    <p class="text-[9px] font-bold text-white/50 uppercase mb-0.5">Total Kasbon</p>
-                    <p id="stat-debt" class="text-sm font-bold text-rose-200">Rp 0</p>
+    <main class="max-w-md mx-auto px-6 space-y-6">
+        <!-- Summary Card -->
+        <div class="glass p-6 relative overflow-hidden">
+            <div class="relative z-10">
+                <p class="text-xs font-semibold text-white/50 mb-1">Gaji Bersih Bulan Ini</p>
+                <h2 id="display-salary" class="text-4xl font-extrabold mb-4">Rp 0</h2>
+                
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-white/40 uppercase font-bold">Total Hari</p>
+                        <p id="display-days" class="font-bold">0 Hari</p>
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-white/40 uppercase font-bold">Total Kasbon</p>
+                        <p id="display-debt" class="font-bold text-rose-400">Rp 0</p>
+                    </div>
                 </div>
             </div>
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-violet-500/20 blur-3xl"></div>
         </div>
 
-        <!-- TABS -->
-        <div id="tab-absensi" class="tab-content active space-y-4">
-            <div class="glass-card p-6">
-                <div class="flex items-center gap-2 mb-6">
-                    <div class="w-2 h-6 bg-indigo-500 rounded-full"></div>
-                    <h3 class="text-sm font-bold uppercase tracking-widest text-white/80">Input Absensi</h3>
-                </div>
-                <div class="space-y-5 input-group">
+        <!-- Tab: Absensi -->
+        <section id="tab-absensi" class="tab-content active space-y-4">
+            <div class="glass p-6">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-violet-500 rounded-full"></span> 
+                    INPUT KEHADIRAN
+                </h3>
+                <div class="space-y-4">
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Tanggal</label>
-                        <input type="date" id="att-date">
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">TANGGAL</label>
+                        <input type="date" id="in-date">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Durasi Kerja</label>
-                            <select id="att-type">
-                                <option value="full">Hadir Penuh</option>
-                                <option value="half">Setengah Hari</option>
+                            <label class="text-[10px] font-bold text-white/40 mb-1 block">JENIS</label>
+                            <select id="in-type">
+                                <option value="1">Penuh (1)</option>
+                                <option value="0.5">Setengah (0.5)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Lembur (Jam)</label>
-                            <input type="number" id="att-ot" value="0" min="0">
+                            <label class="text-[10px] font-bold text-white/40 mb-1 block">LEMBUR (JAM)</label>
+                            <input type="number" id="in-ot" value="0">
                         </div>
                     </div>
-                    <div class="flex items-center gap-4 py-2">
-                        <input type="checkbox" id="att-sunday" class="custom-checkbox">
-                        <label for="att-sunday" class="text-sm font-semibold text-slate-300">Hari Libur / Minggu</label>
+                    <div class="flex items-center gap-3 p-2">
+                        <input type="checkbox" id="in-sunday" class="w-5 h-5 rounded accent-violet-500">
+                        <label for="in-sunday" class="text-sm font-medium">Hari Minggu / Libur</label>
                     </div>
-                    <button id="btn-save-att" class="btn-action mt-4">Simpan Kehadiran</button>
+                    <button id="btn-save-attendance" class="btn-press w-full py-4 bg-violet-600 rounded-xl font-bold shadow-lg shadow-violet-900/40">
+                        SIMPAN DATA
+                    </button>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="tab-kasbon" class="tab-content space-y-4">
-            <div class="glass-card p-6">
-                <div class="flex items-center gap-2 mb-6">
-                    <div class="w-2 h-6 bg-rose-500 rounded-full"></div>
-                    <h3 class="text-sm font-bold uppercase tracking-widest text-white/80">Input Kasbon</h3>
-                </div>
-                <div class="space-y-5 input-group">
+        <!-- Tab: Kasbon -->
+        <section id="tab-kasbon" class="tab-content space-y-4">
+            <div class="glass p-6">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-rose-400">
+                    <span class="w-1.5 h-4 bg-rose-500 rounded-full"></span> 
+                    CATAT KASBON
+                </h3>
+                <div class="space-y-4">
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Tanggal</label>
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">TANGGAL</label>
                         <input type="date" id="kb-date">
                     </div>
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Nominal (Rp)</label>
-                        <input type="number" id="kb-amount" placeholder="Contoh: 50000">
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">NOMINAL (RP)</label>
+                        <input type="number" id="kb-amount" placeholder="0">
                     </div>
-                    <button id="btn-save-kb" class="btn-action !bg-rose-600 !shadow-rose-600/20 mt-4">Simpan Kasbon</button>
+                    <button id="btn-save-cash" class="btn-press w-full py-4 bg-rose-600 rounded-xl font-bold">
+                        SIMPAN KASBON
+                    </button>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="tab-config" class="tab-content space-y-4">
-            <div class="glass-card p-6">
-                <div class="flex items-center gap-2 mb-6">
-                    <div class="w-2 h-6 bg-emerald-500 rounded-full"></div>
-                    <h3 class="text-sm font-bold uppercase tracking-widest text-white/80">Pengaturan Gaji</h3>
-                </div>
-                <div class="space-y-5 input-group">
+        <!-- Tab: Settings -->
+        <section id="tab-settings" class="tab-content space-y-4">
+            <div class="glass p-6">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-emerald-400">
+                    <span class="w-1.5 h-4 bg-emerald-500 rounded-full"></span> 
+                    TARIF GAJI
+                </h3>
+                <div class="space-y-4">
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Gaji Harian (Rp)</label>
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">GAJI HARIAN</label>
                         <input type="number" id="cfg-daily">
                     </div>
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Upah Lembur / Jam (Rp)</label>
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">UPAH LEMUR / JAM</label>
                         <input type="number" id="cfg-ot">
                     </div>
                     <div>
-                        <label class="text-[10px] font-bold text-slate-500 block mb-2 uppercase tracking-wider">Bonus Lembur Libur (Rp)</label>
+                        <label class="text-[10px] font-bold text-white/40 mb-1 block">BONUS MINGGU</label>
                         <input type="number" id="cfg-sunday">
                     </div>
-                    <button id="btn-save-cfg" class="btn-action !bg-emerald-600 !shadow-emerald-600/20 mt-4">Update Pengaturan</button>
+                    <button id="btn-save-config" class="btn-press w-full py-4 bg-emerald-600 rounded-xl font-bold">
+                        UPDATE TARIF
+                    </button>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- History -->
-        <div class="glass-card overflow-hidden">
-            <div class="p-5 border-b border-white/5 flex justify-between items-center bg-white/[0.01]">
-                <p class="text-[10px] font-extrabold text-white/40 uppercase tracking-widest">Riwayat Transaksi</p>
+        <!-- History List -->
+        <div class="glass overflow-hidden">
+            <div class="p-4 border-b border-white/5 bg-white/5">
+                <p class="text-[10px] font-bold text-white/30 uppercase tracking-widest">Aktivitas Terakhir</p>
             </div>
-            <div id="log-list" class="max-h-[350px] overflow-y-auto divide-y divide-white/5">
-                <!-- Data Dynamically Loaded -->
+            <div id="log-container" class="max-h-80 overflow-y-auto divide-y divide-white/5">
+                <!-- Log items inject here -->
             </div>
         </div>
     </main>
 
-    <!-- Nav Bar -->
-    <div class="fixed bottom-6 left-0 right-0 z-50 px-6">
-        <nav class="max-w-md mx-auto bg-black/60 backdrop-blur-xl border border-white/10 rounded-[30px] p-2 flex justify-around shadow-2xl">
-            <button onclick="switchTab('absensi')" id="nav-absensi" class="p-4 flex flex-col items-center nav-active text-white">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            </button>
-            <button onclick="switchTab('kasbon')" id="nav-kasbon" class="p-4 flex flex-col items-center text-white/40">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            </button>
-            <button onclick="switchTab('config')" id="nav-config" class="p-4 flex flex-col items-center text-white/40">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            </button>
-        </nav>
-    </div>
+    <!-- Navigation Bar -->
+    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md glass p-2 flex justify-around items-center shadow-2xl z-50">
+        <button onclick="switchTab('absensi')" id="nav-absensi" class="nav-item active btn-press flex-1 py-3">
+            <svg class="mx-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </button>
+        <button onclick="switchTab('kasbon')" id="nav-kasbon" class="nav-item btn-press flex-1 py-3 text-white/40">
+            <svg class="mx-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="nav-item btn-press flex-1 py-3 text-white/40">
+            <svg class="mx-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+    </nav>
 
-    <!-- Security PIN Modal -->
-    <div id="modal-pin" class="fixed inset-0 bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center z-[100] hidden p-10">
+    <!-- PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-8 hidden">
         <div class="w-full max-w-xs text-center">
-            <h2 class="text-xl font-bold mb-8">Otoritas PIN</h2>
-            <input type="password" id="pin-input" maxlength="4" placeholder="••••" class="text-5xl text-center font-black py-4 mb-12 bg-transparent border-b-2 border-white/10 w-full rounded-none outline-none focus:border-indigo-500 transition-all tracking-[0.5em]">
-            <button id="pin-confirm" class="btn-action">Konfirmasi PIN</button>
-            <button onclick="closePin()" class="mt-6 text-sm text-slate-500">Batalkan</button>
+            <h4 class="text-xl font-bold mb-2">Keamanan</h4>
+            <p class="text-white/40 text-sm mb-8">Masukkan PIN Otoritas</p>
+            <input type="password" id="pin-val" maxlength="4" class="text-4xl text-center tracking-[0.5em] font-black border-b-2 border-violet-500 bg-transparent mb-10 w-full focus:outline-none">
+            <div class="flex gap-4">
+                <button onclick="closePin()" class="flex-1 py-4 font-bold text-white/40">BATAL</button>
+                <button id="pin-confirm" class="flex-1 py-4 bg-violet-600 rounded-xl font-bold">OK</button>
+            </div>
         </div>
     </div>
 
@@ -323,129 +282,113 @@
         import { getFirestore, collection, doc, setDoc, onSnapshot, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
         const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'toha-achmad-premium-v1';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'toha-premium-v2';
         const APP_PIN = "1824";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        let currentUser = null;
-        let pendingAction = null;
-        let state = {
-            attendance: [],
-            cash: [],
-            config: { daily: 150000, ot: 20000, sunday: 50000 }
+        let user = null;
+        let activeTask = null;
+        let dataState = { att: [], cash: [], cfg: { daily: 150000, ot: 20000, sunday: 50000 } };
+
+        // Helper UI
+        const toast = (msg) => {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 2000);
         };
 
-        // UI HELPERS
-        const showToast = (msg) => {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.style.display = 'block';
-            setTimeout(() => t.style.display = 'none', 2000);
-        };
+        const format = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
 
-        const formatRupiah = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
-
-        // DATE INIT
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('att-date').value = today;
-        document.getElementById('kb-date').value = today;
-        document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-
-        // TABS
+        // Navigation
         window.switchTab = (id) => {
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active', 'text-white'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.add('text-white/40'));
+
             document.getElementById('tab-' + id).classList.add('active');
-            document.querySelectorAll('nav button').forEach(b => b.classList.replace('nav-active', 'text-white/40'));
-            document.getElementById('nav-' + id).classList.add('nav-active');
-            document.getElementById('nav-' + id).classList.remove('text-white/40');
-            document.getElementById('nav-' + id).classList.add('text-white');
+            const nav = document.getElementById('nav-' + id);
+            nav.classList.add('active', 'text-white');
+            nav.classList.remove('text-white/40');
         };
 
-        // PIN LOGIC
+        // PIN Handling
         window.closePin = () => {
-            document.getElementById('modal-pin').classList.add('hidden');
-            document.getElementById('pin-input').value = '';
-            pendingAction = null;
+            document.getElementById('pin-modal').classList.add('hidden');
+            document.getElementById('pin-val').value = '';
+            activeTask = null;
         };
 
-        const checkPinAndRun = (action) => {
-            pendingAction = action;
-            document.getElementById('modal-pin').classList.remove('hidden');
-            document.getElementById('pin-input').focus();
+        const runSecure = (task) => {
+            activeTask = task;
+            document.getElementById('pin-modal').classList.remove('hidden');
+            document.getElementById('pin-val').focus();
         };
 
-        document.getElementById('pin-confirm').onclick = () => {
-            const input = document.getElementById('pin-input').value;
-            if (input === APP_PIN) {
-                if (pendingAction) pendingAction();
+        document.getElementById('pin-confirm').addEventListener('click', () => {
+            if (document.getElementById('pin-val').value === APP_PIN) {
+                if (activeTask) activeTask();
                 closePin();
             } else {
-                showToast("PIN Salah!");
+                toast("PIN SALAH!");
             }
-        };
+        });
 
-        // RENDER LOGS & STATS
+        // Initialize Dates
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('in-date').value = today;
+        document.getElementById('kb-date').value = today;
+
+        // Render Logic
         const render = () => {
-            let totalSalary = 0;
-            let totalDebt = 0;
-            const logList = document.getElementById('log-list');
+            let salary = 0;
+            let debt = 0;
             
-            // Calculate Absensi
-            state.attendance.forEach(a => {
-                let base = a.type === 'full' ? state.config.daily : (state.config.daily / 2);
-                let otPay = (a.ot || 0) * state.config.ot;
-                let bonus = a.isSunday ? state.config.sunday : 0;
-                totalSalary += (base + otPay + bonus);
+            // Calc Absensi
+            dataState.att.forEach(a => {
+                let base = (parseFloat(a.type) * dataState.cfg.daily);
+                let ot = (parseInt(a.ot) * dataState.cfg.ot);
+                let bonus = a.isSunday ? dataState.cfg.sunday : 0;
+                salary += (base + ot + bonus);
             });
 
-            // Calculate Kasbon
-            state.cash.forEach(c => {
-                totalDebt += c.amount;
-            });
+            // Calc Kasbon
+            dataState.cash.forEach(c => debt += c.amount);
 
-            // Update Headers
-            document.getElementById('total-salary-display').innerText = formatRupiah(totalSalary - totalDebt);
-            document.getElementById('stat-attendance').innerText = `${state.attendance.length} Hari`;
-            document.getElementById('stat-debt').innerText = formatRupiah(totalDebt);
+            // Update UI
+            document.getElementById('display-salary').innerText = format(salary - debt);
+            document.getElementById('display-days').innerText = dataState.att.length + " Hari";
+            document.getElementById('display-debt').innerText = format(debt);
 
-            // Populate List
-            const combined = [
-                ...state.attendance.map(a => ({ ...a, type_cat: 'att' })),
-                ...state.cash.map(c => ({ ...c, type_cat: 'cash' }))
+            // Update List
+            const logs = [
+                ...dataState.att.map(i => ({...i, tag: 'ATT'})),
+                ...dataState.cash.map(i => ({...i, tag: 'CASH'}))
             ].sort((a,b) => b.date.localeCompare(a.date));
 
-            if (combined.length === 0) {
-                logList.innerHTML = '<div class="p-10 text-center text-white/20 text-xs font-bold uppercase tracking-widest">Belum ada riwayat</div>';
+            const container = document.getElementById('log-container');
+            if (logs.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-white/20 text-xs">TIDAK ADA RIWAYAT</div>`;
                 return;
             }
 
-            logList.innerHTML = combined.map(item => {
-                const isCash = item.type_cat === 'cash';
-                let amount = 0;
-                if (isCash) {
-                    amount = item.amount;
-                } else {
-                    amount = (item.type === 'full' ? state.config.daily : (state.config.daily/2)) + ((item.ot||0) * state.config.ot) + (item.isSunday ? state.config.sunday : 0);
-                }
-
+            container.innerHTML = logs.map(l => {
+                const isCash = l.tag === 'CASH';
                 return `
-                    <div class="p-5 flex justify-between items-center group">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-2xl flex items-center justify-center ${isCash ? 'bg-rose-500/10 text-rose-500' : 'bg-indigo-500/10 text-indigo-500'} border border-white/5 font-bold">
-                                ${isCash ? 'K' : 'A'}
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-white/90">${new Date(item.date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' })}</p>
-                                <p class="text-[9px] text-slate-500 uppercase font-bold">${isCash ? 'Kasbon' : (item.type === 'full' ? 'Hadir Penuh' : 'Setengah Hari')}</p>
-                            </div>
+                    <div class="p-4 flex justify-between items-center bg-white/[0.01]">
+                        <div>
+                            <p class="text-[11px] font-bold">${new Date(l.date).toLocaleDateString('id-ID', {day:'2-digit', month:'short'})}</p>
+                            <p class="text-[9px] text-white/30 uppercase font-bold">${isCash ? 'Kasbon' : 'Absensi'}</p>
                         </div>
-                        <div class="flex items-center gap-4">
-                            <span class="text-sm font-black ${isCash ? 'text-rose-500' : 'text-emerald-400'}">${isCash ? '-' : ''}${formatRupiah(amount)}</span>
-                            <button onclick="window.requestDelete('${item.type_cat}', '${item.id}')" class="opacity-0 group-hover:opacity-100 p-2 text-white/20 hover:text-rose-500 transition-all">
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold ${isCash ? 'text-rose-400' : 'text-emerald-400'}">
+                                ${isCash ? '-' : ''}${format(isCash ? l.amount : (parseFloat(l.type)*dataState.cfg.daily + (l.ot*dataState.cfg.ot) + (l.isSunday ? dataState.cfg.sunday:0)))}
+                            </span>
+                            <button onclick="window.confirmDel('${l.tag}', '${l.id}')" class="p-2 text-white/10 hover:text-rose-500 transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
                             </button>
                         </div>
                     </div>
@@ -453,93 +396,87 @@
             }).join('');
         };
 
-        // ACTIONS
-        document.getElementById('btn-save-att').onclick = () => {
+        // Write Operations
+        document.getElementById('btn-save-attendance').onclick = async () => {
+            if (!user) return;
             const data = {
-                id: Date.now().toString(),
-                date: document.getElementById('att-date').value,
-                type: document.getElementById('att-type').value,
-                ot: parseInt(document.getElementById('att-ot').value) || 0,
-                isSunday: document.getElementById('att-sunday').checked
+                id: "att_" + Date.now(),
+                date: document.getElementById('in-date').value,
+                type: document.getElementById('in-type').value,
+                ot: parseInt(document.getElementById('in-ot').value) || 0,
+                isSunday: document.getElementById('in-sunday').checked
             };
-            if (!currentUser) return;
-            setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'attendance', data.id), data)
-                .then(() => showToast("Absensi disimpan"));
+            await setDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'att', data.id), data);
+            toast("ABSENSI TERSIMPAN");
         };
 
-        document.getElementById('btn-save-kb').onclick = () => {
+        document.getElementById('btn-save-cash').onclick = async () => {
+            if (!user) return;
             const amt = parseInt(document.getElementById('kb-amount').value);
-            if (!amt) return showToast("Masukkan nominal");
+            if (!amt) return toast("ISI NOMINAL!");
             const data = {
-                id: Date.now().toString(),
+                id: "kb_" + Date.now(),
                 date: document.getElementById('kb-date').value,
                 amount: amt
             };
-            if (!currentUser) return;
-            setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cash', data.id), data)
-                .then(() => {
-                    showToast("Kasbon disimpan");
-                    document.getElementById('kb-amount').value = '';
-                });
+            await setDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'cash', data.id), data);
+            document.getElementById('kb-amount').value = '';
+            toast("KASBON DICATAT");
         };
 
-        document.getElementById('btn-save-cfg').onclick = () => {
-            const update = () => {
+        document.getElementById('btn-save-config').onclick = () => {
+            runSecure(async () => {
                 const data = {
                     daily: parseInt(document.getElementById('cfg-daily').value),
                     ot: parseInt(document.getElementById('cfg-ot').value),
                     sunday: parseInt(document.getElementById('cfg-sunday').value)
                 };
-                setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'config', 'settings'), data)
-                    .then(() => showToast("Pengaturan diperbarui"));
-            };
-            checkPinAndRun(update);
+                await setDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'cfg', 'global'), data);
+                toast("TARIF DIPERBARUI");
+            });
         };
 
-        window.requestDelete = (type, id) => {
-            const proceed = () => {
-                deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, type, id))
-                    .then(() => showToast("Data dihapus"));
-            };
-            checkPinAndRun(proceed);
+        window.confirmDel = (tag, id) => {
+            const collectionName = tag === 'CASH' ? 'cash' : 'att';
+            runSecure(async () => {
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', user.uid, collectionName, id));
+                toast("DATA DIHAPUS");
+            });
         };
 
-        // FIREBASE AUTH & SYNC
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
+        // Sync Data
+        onAuthStateChanged(auth, async (u) => {
+            if (!u) {
+                await signInAnonymously(auth);
+            } else {
+                user = u;
                 
-                // Sync Attendance
-                onSnapshot(collection(db, 'artifacts', appId, 'users', user.uid, 'attendance'), (snap) => {
-                    state.attendance = snap.docs.map(d => d.data());
-                    render();
-                }, (err) => console.error(err));
-
-                // Sync Cash
-                onSnapshot(collection(db, 'artifacts', appId, 'users', user.uid, 'cash'), (snap) => {
-                    state.cash = snap.docs.map(d => d.data());
-                    render();
-                }, (err) => console.error(err));
-
-                // Sync Config
-                onSnapshot(doc(db, 'artifacts', appId, 'users', user.uid, 'config', 'settings'), (snap) => {
-                    if (snap.exists()) {
-                        state.config = snap.data();
-                        document.getElementById('cfg-daily').value = state.config.daily;
-                        document.getElementById('cfg-ot').value = state.config.ot;
-                        document.getElementById('cfg-sunday').value = state.config.sunday;
+                // Config Sync
+                onSnapshot(doc(db, 'artifacts', appId, 'users', u.uid, 'cfg', 'global'), (s) => {
+                    if (s.exists()) {
+                        dataState.cfg = s.data();
+                        document.getElementById('cfg-daily').value = dataState.cfg.daily;
+                        document.getElementById('cfg-ot').value = dataState.cfg.ot;
+                        document.getElementById('cfg-sunday').value = dataState.cfg.sunday;
                         render();
                     } else {
-                        // Init default config
-                        setDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'config', 'settings'), state.config);
+                        setDoc(doc(db, 'artifacts', appId, 'users', u.uid, 'cfg', 'global'), dataState.cfg);
                     }
-                }, (err) => console.error(err));
+                });
 
-            } else {
-                signInAnonymously(auth);
+                // Att Sync
+                onSnapshot(collection(db, 'artifacts', appId, 'users', u.uid, 'att'), (s) => {
+                    dataState.att = s.docs.map(d => d.data());
+                    render();
+                });
+
+                // Cash Sync
+                onSnapshot(collection(db, 'artifacts', appId, 'users', u.uid, 'cash'), (s) => {
+                    dataState.cash = s.docs.map(d => d.data());
+                    render();
+                });
             }
         });
-
     </script>
 </body>
 </html>
