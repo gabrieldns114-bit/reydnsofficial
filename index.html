@@ -2,337 +2,543 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi ACHMAD TOHA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Absensi ACHMAD TOHA - Premium Cloud</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f9fb;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
         }
-        .container {
-            max-width: 1100px;
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
         }
-        .shadow-custom {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+        .gradient-brand {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
         }
+
+        .input-focus:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="pb-12">
 
-    <!-- Status Loading -->
-    <div id="loading-state" class="flex justify-center items-center h-screen">
-        <div class="text-center">
-            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-500 mx-auto mb-3"></div>
-            <p id="status-text" class="text-gray-600 mt-4">Menghubungkan ke database...</p>
-        </div>
-    </div>
-
-    <!-- Konten Utama -->
-    <div id="app-content" class="container mx-auto hidden">
-        <header class="text-center mb-10 p-5 bg-white rounded-xl shadow-custom">
-            <h1 class="text-3xl font-extrabold text-indigo-600 mb-2">Absensi ACHMAD TOHA</h1>
-            <p class="text-gray-500 text-sm" id="user-id-display">Memuat ID...</p>
-        </header>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Kolom Input -->
-            <div class="lg:col-span-1 space-y-8">
-                <!-- Form Absensi -->
-                <div class="bg-white p-6 rounded-xl shadow-custom">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Catatan Absensi Kerja</h2>
-                    <form id="absensiForm" class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
-                            <input type="date" id="absensiDate" required class="w-full p-2 border border-gray-300 rounded-lg">
-                        </div>
-                        <div class="space-y-2">
-                            <label class="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg cursor-pointer">
-                                <input type="radio" name="absensiType" value="hadir" required class="form-radio text-green-600">
-                                <span class="ml-3 text-sm font-medium text-green-700">Hadir Penuh</span>
-                            </label>
-                            <label class="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg cursor-pointer">
-                                <input type="radio" name="absensiType" value="setengah_hari" class="form-radio text-yellow-600">
-                                <span class="ml-3 text-sm font-medium text-yellow-700">Setengah Hari</span>
-                            </label>
-                            <label class="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg cursor-pointer">
-                                <input type="radio" name="absensiType" value="tidak_hadir" class="form-radio text-red-600">
-                                <span class="ml-3 text-sm font-medium text-red-700">Tidak Hadir</span>
-                            </label>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Lembur</label>
-                            <input type="number" id="overtimeHours" value="0" min="0" step="0.5" class="w-full p-2 border border-gray-300 rounded-lg">
-                        </div>
-                        <label class="flex items-center p-3 bg-purple-50 border border-purple-200 rounded-lg cursor-pointer">
-                            <input type="checkbox" id="isSunday" class="form-checkbox text-purple-600">
-                            <span class="ml-3 text-sm font-medium text-purple-700">Hari Minggu?</span>
-                        </label>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-700">Simpan Absensi</button>
-                    </form>
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-200/50 mb-8">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 gradient-brand rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-200">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
                 </div>
-
-                <!-- Form Kasbon -->
-                <div class="bg-white p-6 rounded-xl shadow-custom">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Catatan Kasbon</h2>
-                    <form id="kasbonForm" class="space-y-4">
-                        <input type="date" id="kasbonDate" required class="w-full p-2 border rounded-lg">
-                        <input type="number" id="kasbonAmount" placeholder="Jumlah Rp" required class="w-full p-2 border rounded-lg">
-                        <button type="submit" class="w-full bg-red-600 text-white py-2 rounded-lg font-bold hover:bg-red-700">Simpan Kasbon</button>
-                    </form>
-                </div>
-
-                <!-- Konfigurasi -->
-                <div class="bg-white p-6 rounded-xl shadow-custom">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Rate Gaji</h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase">Gaji Pokok Harian</label>
-                            <input type="number" id="dailyBaseWageInput" class="w-full p-2 border rounded-lg">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase">Lembur</label>
-                            <input type="number" id="overtimeHourlyRateInput" class="w-full p-2 border rounded-lg">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase">Bonus Hari Minggu</label>
-                            <input type="number" id="sundayBonusWageInput" class="w-full p-2 border rounded-lg">
-                        </div>
-                        <button id="saveConfigBtn" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700">Update Rate</button>
+                <div>
+                    <h1 class="text-xl font-extrabold text-slate-900 tracking-tight leading-none">ACHMAD TOHA</h1>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <p class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Sistem Kehadiran Digital</p>
                     </div>
                 </div>
             </div>
+            
+            <div id="connection-badge" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-white rounded-xl border border-slate-100 shadow-sm">
+                <div class="w-2 h-2 bg-slate-300 rounded-full"></div>
+                <span class="text-[11px] font-bold text-slate-500">MENGHUBUNG...</span>
+            </div>
+        </div>
+    </nav>
 
-            <!-- Kolom Laporan -->
-            <div class="lg:col-span-2 space-y-8">
-                <div class="bg-white p-6 rounded-xl shadow-custom">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Rekapitulasi Gaji Bulanan</h2>
-                    <div id="salary-report-container" class="space-y-4"></div>
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Controls -->
+        <div class="lg:col-span-4 space-y-6">
+            
+            <!-- Attendance Form -->
+            <div class="glass-card p-6 rounded-[2rem] relative overflow-hidden">
+                <div class="absolute top-0 right-0 -m-4 w-24 h-24 bg-indigo-50 rounded-full opacity-50"></div>
+                
+                <h2 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <div class="p-2 bg-indigo-100 text-indigo-600 rounded-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    Input Kehadiran
+                </h2>
+
+                <form id="absensiForm" class="space-y-5">
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Pilih Tanggal</label>
+                        <input type="date" id="absensiDate" required class="w-full p-4 border border-slate-200 rounded-2xl bg-white/50 input-focus transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        <label class="relative flex items-center justify-between p-4 rounded-2xl border border-slate-200 cursor-pointer hover:bg-white has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/30 transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-indigo-400 group-hover:scale-125 transition"></div>
+                                <span class="text-sm font-bold text-slate-700">Hadir Penuh</span>
+                            </div>
+                            <input type="radio" name="absensiType" value="hadir" checked class="w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                        </label>
+                        
+                        <label class="relative flex items-center justify-between p-4 rounded-2xl border border-slate-200 cursor-pointer hover:bg-white has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/30 transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition"></div>
+                                <span class="text-sm font-bold text-slate-700">Setengah Hari</span>
+                            </div>
+                            <input type="radio" name="absensiType" value="setengah_hari" class="w-5 h-5 text-amber-600 focus:ring-amber-500 border-slate-300">
+                        </label>
+
+                        <label class="relative flex items-center justify-between p-4 rounded-2xl border border-slate-200 cursor-pointer hover:bg-white has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/30 transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-rose-400 group-hover:scale-125 transition"></div>
+                                <span class="text-sm font-bold text-slate-700">Tidak Hadir</span>
+                            </div>
+                            <input type="radio" name="absensiType" value="tidak_hadir" class="w-5 h-5 text-rose-600 focus:ring-rose-500 border-slate-300">
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Lembur (Jam)</label>
+                            <input type="number" id="overtimeHours" value="0" min="0" step="0.5" class="w-full p-4 border border-slate-200 rounded-2xl bg-white/50 input-focus transition font-bold">
+                        </div>
+                        <div class="flex items-end pb-1">
+                            <label class="flex items-center gap-3 w-full p-4 bg-violet-50 rounded-2xl border border-violet-100 cursor-pointer hover:bg-violet-100 transition">
+                                <input type="checkbox" id="isSunday" class="w-5 h-5 rounded-lg text-violet-600 focus:ring-violet-500 border-violet-300">
+                                <span class="text-[10px] font-extrabold text-violet-700 uppercase tracking-tighter">Hari Libur</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full gradient-brand text-white py-5 rounded-2xl font-black text-sm tracking-widest shadow-xl shadow-indigo-100 btn-hover uppercase">Simpan Data</button>
+                </form>
+            </div>
+
+            <!-- Kasbon & Config -->
+            <div class="space-y-4">
+                <div class="glass-card p-4 rounded-[1.5rem] border border-red-100/50">
+                    <button onclick="toggleSection('kasbon-form')" class="w-full flex justify-between items-center text-sm font-extrabold text-slate-700 px-2 uppercase tracking-tight">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-red-100 text-red-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            Input Kasbon
+                        </div>
+                        <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <form id="kasbon-form" class="mt-6 space-y-4 hidden animate-fadeIn">
+                        <input type="date" id="kasbonDate" required class="w-full p-4 border border-slate-200 rounded-xl bg-white input-focus transition">
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
+                            <input type="number" id="kasbonAmount" placeholder="Jumlah" required class="w-full p-4 pl-12 border border-slate-200 rounded-xl bg-white input-focus transition font-bold">
+                        </div>
+                        <button type="submit" class="w-full bg-rose-500 text-white p-4 rounded-xl font-black text-xs btn-hover uppercase">Catat Kasbon</button>
+                    </form>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-custom">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Detail Absensi & Kasbon</h2>
-                    <div id="kasbon-list" class="mb-6"></div>
-                    <div id="attendance-list"></div>
+
+                <div class="glass-card p-4 rounded-[1.5rem]">
+                    <button onclick="toggleSection('config-form')" class="w-full flex justify-between items-center text-sm font-extrabold text-slate-700 px-2 uppercase tracking-tight">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-slate-100 text-slate-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                            </div>
+                            Tetapan Rate
+                        </div>
+                        <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="config-form" class="mt-6 space-y-4 hidden">
+                        <div class="grid grid-cols-1 gap-3">
+                            <input type="number" id="dailyBaseWageInput" placeholder="Gaji Harian" class="w-full p-3 border rounded-xl text-sm font-bold input-focus">
+                            <input type="number" id="overtimeHourlyRateInput" placeholder="Rate Lembur" class="w-full p-3 border rounded-xl text-sm font-bold input-focus">
+                            <input type="number" id="sundayBonusWageInput" placeholder="Bonus Minggu" class="w-full p-3 border rounded-xl text-sm font-bold input-focus">
+                        </div>
+                        <button id="saveConfigBtn" class="w-full bg-slate-900 text-white py-4 rounded-xl font-black text-xs btn-hover uppercase">Update Konfigurasi</button>
+                    </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Results -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Salary Summary Cards -->
+            <div id="salary-summary" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skeleton Loading -->
+                <div class="glass-card p-8 rounded-[2.5rem] animate-pulse">
+                    <div class="h-3 w-24 bg-slate-200 rounded mb-4"></div>
+                    <div class="h-8 w-40 bg-slate-200 rounded"></div>
+                </div>
+                <div class="glass-card p-8 rounded-[2.5rem] animate-pulse">
+                    <div class="h-3 w-24 bg-slate-200 rounded mb-4"></div>
+                    <div class="h-8 w-40 bg-slate-200 rounded"></div>
+                </div>
+            </div>
+
+            <!-- Detailed Log -->
+            <div class="glass-card rounded-[2.5rem] overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-white/50">
+                    <h3 class="font-extrabold text-slate-900 uppercase tracking-tight flex items-center gap-3">
+                        <span class="w-2 h-5 gradient-brand rounded-full"></span>
+                        Jurnal Aktivitas
+                    </h3>
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 rounded-full border border-indigo-100">
+                        <span class="w-2 h-2 bg-indigo-500 rounded-full"></span>
+                        <span class="text-[10px] font-bold text-indigo-700">LIVE SYNC</span>
+                    </div>
+                </div>
+                <div id="activity-log" class="divide-y divide-slate-50 max-h-[700px] overflow-y-auto">
+                    <!-- Data rendered here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pin Modal -->
+    <div id="pin-modal" class="fixed inset-0 bg-slate-900/40 hidden flex items-center justify-center z-[1000] px-4 backdrop-blur-md transition-all">
+        <div class="bg-white p-10 rounded-[3rem] max-w-sm w-full shadow-2xl text-center transform scale-100">
+            <div class="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-inner">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-3">Sahkan Akses</h3>
+            <p class="text-slate-400 text-sm mb-8 leading-relaxed">Sila masukkan PIN Admin untuk menyahkod data awan.</p>
+            <input type="password" id="adminPinInput" inputmode="numeric" placeholder="••••" maxlength="4" class="text-center text-5xl tracking-[0.4em] w-full p-6 border-b-2 border-slate-100 focus:border-indigo-600 bg-transparent mb-4 outline-none transition-all font-black text-slate-900">
+            <p id="pin-error" class="text-rose-500 text-[10px] font-black mb-8 uppercase tracking-widest hidden">PIN Tidak Sah!</p>
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="closePinModal()" class="py-4 text-slate-400 font-bold hover:text-slate-600 transition">BATAL</button>
+                <button id="confirm-pin-btn" class="py-4 gradient-brand text-white rounded-2xl font-black shadow-lg shadow-indigo-200">SAHKAN</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal -->
-    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
-        <div class="bg-white p-6 rounded-xl max-w-sm w-full shadow-2xl">
-            <h3 id="modal-title" class="font-bold text-lg text-indigo-700 mb-2"></h3>
-            <p id="modal-message" class="text-gray-600 mb-6 text-sm"></p>
-            <div id="modal-close-button-only" class="flex justify-end">
-                <button id="close-modal-btn" class="px-6 py-2 bg-indigo-600 text-white rounded-lg">OK</button>
+    <!-- Toast Notification -->
+    <div id="custom-toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-8 py-4 bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest rounded-full shadow-2xl z-[2000] opacity-0 translate-y-20 transition-all pointer-events-none flex items-center gap-3">
+        <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        <span>Data Dikemas kini</span>
+    </div>
+
+    <!-- Loading State Overlay -->
+    <div id="loading-state" class="fixed inset-0 bg-white/90 backdrop-blur-md flex flex-col justify-center items-center z-[2000]">
+        <div class="relative w-24 h-24">
+            <div class="absolute inset-0 border-4 border-indigo-100 rounded-3xl"></div>
+            <div class="absolute inset-0 border-4 border-indigo-600 rounded-3xl animate-spin" style="border-top-color: transparent;"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-8 h-8 text-indigo-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
             </div>
         </div>
+        <p class="mt-8 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em]">Memuatkan Pangkalan Data...</p>
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-        // --- KONFIGURASI FIREBASE ACHMAD TOHA ---
-        const myLocalConfig = {
-            apiKey: "AIzaSyCvx_MeU43fnoxX2C4FbCVUmtahouwVF8E",
-            authDomain: "absensiachmadtoha.firebaseapp.com",
-            projectId: "absensiachmadtoha",
-            storageBucket: "absensiachmadtoha.firebasestorage.app",
-            messagingSenderId: "728127434246",
-            appId: "1:728127434246:web:791c40e93c37e2b48c5d87"
-        };
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'toha-multidevice-app';
+        const ADMIN_PIN = "1234";
 
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : myLocalConfig;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'absensi-achmad-toha';
-        
         let db, auth;
-        let currentUserId = null;
-        let monthlyAttendanceData = {};
-        let cashAdvanceData = {};
+        let attendance = [];
+        let cashAdvances = [];
         let config = { dailyBaseWage: 200000, overtimeHourlyRate: 25000, sundayBonusWage: 50000 };
+        let pendingTask = null;
+        let userId = null;
 
-        const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
-        
-        const showModal = (title, msg) => {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-message').textContent = msg;
-            document.getElementById('custom-modal').classList.remove('hidden');
+        // Fungsi Helper Nama Hari
+        const getIndonesianDay = (dateStr) => {
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const d = new Date(dateStr);
+            return days[d.getDay()];
         };
 
-        const hideModal = () => document.getElementById('custom-modal').classList.add('hidden');
+        window.toggleSection = (id) => {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        };
+        
+        const showToast = (msg) => {
+            const t = document.getElementById('custom-toast');
+            t.querySelector('span').innerText = msg;
+            t.classList.remove('opacity-0', 'translate-y-20');
+            setTimeout(() => t.classList.add('opacity-0', 'translate-y-20'), 3000);
+        };
 
-        const updateGajiDisplay = () => {
-            const reportCont = document.getElementById('salary-report-container');
-            const detailCont = document.getElementById('attendance-list');
-            if(!reportCont || !detailCont) return;
-            
-            reportCont.innerHTML = '';
-            detailCont.innerHTML = '';
+        const formatIDR = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
 
-            const allMonths = new Set([...Object.keys(monthlyAttendanceData), ...Object.keys(cashAdvanceData)]);
-            const sortedMonths = Array.from(allMonths).sort().reverse();
+        const requestAccess = (task) => {
+            pendingTask = task;
+            document.getElementById('pin-modal').classList.remove('hidden');
+            const input = document.getElementById('adminPinInput');
+            input.value = '';
+            input.focus();
+        };
 
-            if (sortedMonths.length === 0) {
-                reportCont.innerHTML = '<p class="text-gray-400 italic text-center py-4">Belum ada data tersedia.</p>';
-                return;
+        window.closePinModal = () => {
+            document.getElementById('pin-modal').classList.add('hidden');
+            pendingTask = null;
+        };
+
+        const updateConnectionBadge = (status) => {
+            const badge = document.getElementById('connection-badge');
+            if (!badge) return;
+            badge.classList.remove('hidden');
+            if (status === 'connected') {
+                badge.innerHTML = `<div class="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div><span class="text-[10px] font-black text-slate-600">CLOUD ONLINE</span>`;
+            } else {
+                badge.innerHTML = `<div class="w-2 h-2 bg-rose-500 rounded-full"></div><span class="text-[10px] font-black text-rose-600">OFFLINE</span>`;
             }
+        };
 
-            sortedMonths.forEach(mKey => {
-                const att = monthlyAttendanceData[mKey] || [];
-                const cash = cashAdvanceData[mKey] || [];
-                const mName = new Date(mKey + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+        const renderData = () => {
+            const summaryCont = document.getElementById('salary-summary');
+            const logCont = document.getElementById('activity-log');
+            if (!summaryCont || !logCont) return;
 
-                let sum = { base: 0, ovt: 0, sun: 0 };
+            summaryCont.innerHTML = '';
+            logCont.innerHTML = '';
+
+            const months = {};
+
+            attendance.forEach(a => {
+                const mk = a.date.substring(0, 7);
+                if(!months[mk]) months[mk] = { bruto: 0, kasbon: 0, data: [] };
                 
-                let tableHtml = `<div class="mb-8"><h3 class="font-bold text-gray-700 mb-2">${mName} (Detail)</h3><table class="w-full text-xs text-left border"><thead><tr class="bg-gray-100">
-                    <th class="p-2 border">Tgl</th><th class="p-2 border">Tipe</th><th class="p-2 border text-right">Net Harian</th></tr></thead><tbody>`;
+                let val = 0;
+                if(a.type === 'hadir') val = config.dailyBaseWage;
+                else if(a.type === 'setengah_hari') val = config.dailyBaseWage * 0.5;
+                
+                val += (a.overtimeHours || 0) * config.overtimeHourlyRate;
+                if(a.isSunday && a.type !== 'tidak_hadir') val += config.sundayBonusWage;
+                
+                months[mk].bruto += val;
+                months[mk].data.push({...a, calculated: val, cat: 'attendance'});
+            });
 
-                att.sort((a,b) => b.date.localeCompare(a.date)).forEach(r => {
-                    let dBase = 0, dOvt = (r.overtimeHours || 0) * config.overtimeHourlyRate, dSun = (r.isSunday && r.type !== 'tidak_hadir') ? config.sundayBonusWage : 0;
-                    
-                    if (r.type === 'hadir') { dBase = config.dailyBaseWage; }
-                    else if (r.type === 'setengah_hari') { dBase = config.dailyBaseWage * 0.5; }
+            cashAdvances.forEach(c => {
+                const mk = c.date.substring(0, 7);
+                if(!months[mk]) months[mk] = { bruto: 0, kasbon: 0, data: [] };
+                months[mk].kasbon += c.amount;
+                months[mk].data.push({...c, cat: 'kasbon'});
+            });
 
-                    sum.base += dBase; sum.ovt += dOvt; sum.sun += dSun;
-                    const net = dBase + dOvt + dSun;
-                    tableHtml += `<tr><td class="p-2 border">${r.date}</td><td class="p-2 border">${r.type}</td><td class="p-2 border text-right font-bold">${formatRupiah(net)}</td></tr>`;
-                });
+            const sortedKeys = Object.keys(months).sort().reverse();
+            
+            sortedKeys.forEach(mk => {
+                const m = months[mk];
+                const net = m.bruto - m.kasbon;
+                const dateObj = new Date(mk + '-01');
+                const label = dateObj.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 
-                const totalKasbon = cash.reduce((s, c) => s + c.amount, 0);
-                const bruto = sum.base + sum.ovt + sum.sun;
-                const final = bruto - totalKasbon;
-
-                reportCont.innerHTML += `
-                    <div class="p-4 border rounded-xl bg-gray-50">
-                        <div class="flex justify-between items-center border-b pb-2 mb-2">
-                            <span class="font-bold text-indigo-600">${mName}</span>
-                            <span class="text-xl font-black text-indigo-800">${formatRupiah(final)}</span>
-                        </div>
-                        <div class="text-xs space-y-1 text-gray-500">
-                            <div class="flex justify-between"><span>Bruto:</span><span>${formatRupiah(bruto)}</span></div>
-                            <div class="flex justify-between text-red-500 font-medium"><span>Kasbon:</span><span>-${formatRupiah(totalKasbon)}</span></div>
+                summaryCont.innerHTML += `
+                    <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden group hover:shadow-2xl hover:shadow-indigo-100 transition-all duration-500">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-50/50 rounded-full group-hover:scale-110 transition duration-700"></div>
+                        <p class="text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] mb-3">${label}</p>
+                        <h4 class="text-3xl font-black text-slate-900 mb-6 tracking-tight">${formatIDR(net)}</h4>
+                        <div class="flex gap-4 border-t border-slate-100 pt-5">
+                            <div class="flex-1">
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">Bruto</p>
+                                <p class="text-xs font-black text-green-600">${formatIDR(m.bruto)}</p>
+                            </div>
+                            <div class="flex-1 text-right">
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">Kasbon</p>
+                                <p class="text-xs font-black text-rose-500">${formatIDR(m.kasbon)}</p>
+                            </div>
                         </div>
                     </div>
                 `;
-                detailCont.innerHTML += tableHtml + `</tbody></table></div>`;
-            });
-        };
 
-        const updateCashDisplay = () => {
-            const cont = document.getElementById('kasbon-list');
-            if(!cont) return;
-            cont.innerHTML = '<h3 class="font-bold text-gray-700 mb-2 text-sm">Daftar Kasbon</h3>';
-            Object.keys(cashAdvanceData).sort().reverse().forEach(mk => {
-                cashAdvanceData[mk].forEach(c => {
-                    cont.innerHTML += `<div class="flex justify-between text-xs p-2 border-b"><span>${c.date}</span><span class="text-red-600 font-bold">${formatRupiah(c.amount)}</span></div>`;
+                logCont.innerHTML += `
+                    <div class="bg-slate-50/50 px-6 py-3 border-y border-slate-100 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] flex justify-between items-center">
+                        ${label}
+                        <span class="text-slate-300 font-medium lowercase"># ${m.data.length} rekod</span>
+                    </div>
+                `;
+                
+                m.data.sort((a,b) => b.date.localeCompare(a.date)).forEach(item => {
+                    const isAtt = item.cat === 'attendance';
+                    const dayName = getIndonesianDay(item.date);
+                    
+                    logCont.innerHTML += `
+                        <div class="px-6 py-5 flex justify-between items-center bg-white group hover:bg-indigo-50/30 transition-all duration-300">
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 rounded-2xl flex flex-col items-center justify-center ${isAtt ? 'bg-indigo-50 text-indigo-600' : 'bg-rose-50 text-rose-600'} shadow-sm transition-transform group-hover:rotate-12">
+                                    <span class="text-[9px] font-bold uppercase leading-none mb-1 opacity-70">${dayName.substring(0, 3)}</span>
+                                    <span class="text-sm font-black leading-none">${item.date.split('-')[2]}</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <p class="text-[13px] font-black text-slate-800 tracking-tight">${isAtt ? item.type.toUpperCase().replace('_',' ') : 'PENDAHULUAN KASBON'}</p>
+                                        ${isAtt && item.isSunday ? '<span class="px-2 py-0.5 bg-rose-100 text-rose-600 text-[8px] font-black rounded-md uppercase">Libur</span>' : ''}
+                                    </div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${isAtt ? (item.overtimeHours + ' Jam Lembur • ' + dayName) : ('Kasbon • ' + dayName)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <div class="text-right">
+                                    <p class="text-sm font-black ${isAtt ? 'text-slate-900' : 'text-rose-600'}">${isAtt ? formatIDR(item.calculated) : '-' + formatIDR(item.amount)}</p>
+                                </div>
+                                <button onclick="window.handleDelete('${isAtt ? 'attendance' : 'cash_advances'}', '${isAtt ? item.date : item.id}')" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-200 hover:text-rose-500 hover:bg-rose-50 transition-all opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
                 });
             });
         };
 
-        const setupListeners = () => {
-            const pathBase = `artifacts/${appId}/users/${currentUserId}`;
-            
-            onSnapshot(collection(db, `${pathBase}/attendance`), (snap) => {
-                monthlyAttendanceData = {};
-                snap.forEach(d => {
-                    const data = d.data();
-                    const m = data.date.substring(0, 7);
-                    if (!monthlyAttendanceData[m]) monthlyAttendanceData[m] = [];
-                    monthlyAttendanceData[m].push(data);
-                });
-                updateGajiDisplay();
-            });
-
-            onSnapshot(collection(db, `${pathBase}/cash_advances`), (snap) => {
-                cashAdvanceData = {};
-                snap.forEach(d => {
-                    const data = d.data();
-                    const m = data.date.substring(0, 7);
-                    if (!cashAdvanceData[m]) cashAdvanceData[m] = [];
-                    cashAdvanceData[m].push({ id: d.id, ...data });
-                });
-                updateCashDisplay();
-                updateGajiDisplay();
-            });
-
-            onSnapshot(doc(db, `${pathBase}/config`, 'current'), (snap) => {
-                if (snap.exists()) {
-                    config = { ...config, ...snap.data() };
-                    document.getElementById('dailyBaseWageInput').value = config.dailyBaseWage;
-                    document.getElementById('overtimeHourlyRateInput').value = config.overtimeHourlyRate;
-                    document.getElementById('sundayBonusWageInput').value = config.sundayBonusWage;
-                    updateGajiDisplay();
-                }
+        window.handleDelete = (coll, id) => {
+            if (!userId) return;
+            requestAccess(async () => {
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, coll, id));
+                showToast("Dihapuskan");
             });
         };
 
-        document.getElementById('absensiForm').onsubmit = async (e) => {
+        document.getElementById('absensiForm').onsubmit = (e) => {
             e.preventDefault();
+            if (!userId) return;
             const date = document.getElementById('absensiDate').value;
-            const type = document.querySelector('input[name="absensiType"]:checked')?.value;
-            const ovt = parseFloat(document.getElementById('overtimeHours').value) || 0;
-            const sun = document.getElementById('isSunday').checked;
-            try {
-                await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/attendance`, date), { date, type, overtimeHours: ovt, isSunday: sun });
-                showModal('Sukses', 'Data tersimpan.');
-            } catch (err) {
-                console.error(err);
-                showModal('Error', 'Gagal menyimpan. Cek Rules Firestore.');
-            }
+            const data = {
+                date,
+                type: document.querySelector('input[name="absensiType"]:checked').value,
+                overtimeHours: parseFloat(document.getElementById('overtimeHours').value) || 0,
+                isSunday: document.getElementById('isSunday').checked
+            };
+            requestAccess(async () => {
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'attendance', date), data);
+                showToast("Rekod Kehadiran Disimpan");
+            });
         };
 
-        document.getElementById('kasbonForm').onsubmit = async (e) => {
+        document.getElementById('kasbon-form').onsubmit = (e) => {
             e.preventDefault();
-            const date = document.getElementById('kasbonDate').value;
-            const amount = parseInt(document.getElementById('kasbonAmount').value);
-            await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/cash_advances`, `${date}_${Date.now()}`), { date, amount });
-            showModal('Sukses', 'Kasbon tersimpan.');
-            e.target.reset();
+            if (!userId) return;
+            const id = `c_${Date.now()}`;
+            const data = {
+                id,
+                date: document.getElementById('kasbonDate').value,
+                amount: parseInt(document.getElementById('kasbonAmount').value)
+            };
+            requestAccess(async () => {
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'cash_advances', id), data);
+                e.target.reset();
+                showToast("Kasbon Direkod");
+            });
         };
 
-        document.getElementById('saveConfigBtn').onclick = async () => {
-            const update = {
+        document.getElementById('saveConfigBtn').onclick = () => {
+            if (!userId) return;
+            const data = {
                 dailyBaseWage: parseInt(document.getElementById('dailyBaseWageInput').value),
                 overtimeHourlyRate: parseInt(document.getElementById('overtimeHourlyRateInput').value),
                 sundayBonusWage: parseInt(document.getElementById('sundayBonusWageInput').value)
             };
-            await setDoc(doc(db, `artifacts/${appId}/users/${currentUserId}/config`, 'current'), update, { merge: true });
-            showModal('Update', 'Rate gaji diperbarui.');
+            requestAccess(async () => {
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'config', 'current'), data);
+                showToast("Tetapan Dikemas Kini");
+            });
         };
 
-        document.getElementById('close-modal-btn').onclick = hideModal;
+        document.getElementById('confirm-pin-btn').onclick = () => {
+            const val = document.getElementById('adminPinInput').value;
+            if(val === ADMIN_PIN) {
+                document.getElementById('pin-modal').classList.add('hidden');
+                document.getElementById('pin-error').classList.add('hidden');
+                if(pendingTask) {
+                    pendingTask();
+                    pendingTask = null;
+                }
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+                document.getElementById('adminPinInput').value = '';
+            }
+        };
 
         const init = async () => {
-            try {
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
 
-                onAuthStateChanged(auth, (user) => {
-                    if (user) {
-                        currentUserId = user.uid;
-                        document.getElementById('loading-state').classList.add('hidden');
-                        document.getElementById('app-content').classList.remove('hidden');
-                        document.getElementById('user-id-display').textContent = `ID Aktif: ${user.uid}`;
-                        setupListeners();
-                    }
-                });
-
+            const initAuth = async () => {
+              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+              } else {
                 await signInAnonymously(auth);
-                const today = new Date().toISOString().split('T')[0];
-                document.getElementById('absensiDate').value = today;
-                document.getElementById('kasbonDate').value = today;
-            } catch (error) {
-                console.error(error);
-                document.getElementById('status-text').innerHTML = `<span class="text-red-600">Gagal Koneksi!<br>Pastikan Auth Anonymous aktif di Firebase.</span>`;
-            }
+              }
+            };
+
+            onAuthStateChanged(auth, (user) => {
+                if(user) {
+                    userId = user.uid;
+                    const pathBase = `artifacts/${appId}/users/${userId}`;
+                    
+                    onSnapshot(collection(db, pathBase, 'attendance'), 
+                      (s) => {
+                        attendance = s.docs.map(d => d.data());
+                        renderData();
+                        document.getElementById('loading-state').style.display = 'none';
+                        updateConnectionBadge('connected');
+                      }, 
+                      (err) => {
+                        console.error("Attendance Error:", err);
+                        updateConnectionBadge('error');
+                      }
+                    );
+
+                    onSnapshot(collection(db, pathBase, 'cash_advances'), 
+                      (s) => {
+                        cashAdvances = s.docs.map(d => d.data());
+                        renderData();
+                      }
+                    );
+
+                    onSnapshot(doc(db, pathBase, 'config', 'current'), 
+                      (s) => {
+                        if(s.exists()) {
+                            config = s.data();
+                            document.getElementById('dailyBaseWageInput').value = config.dailyBaseWage;
+                            document.getElementById('overtimeHourlyRateInput').value = config.overtimeHourlyRate;
+                            document.getElementById('sundayBonusWageInput').value = config.sundayBonusWage;
+                            renderData();
+                        }
+                      }
+                    );
+                }
+            });
+
+            await initAuth();
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('absensiDate').value = today;
+            document.getElementById('kasbonDate').value = today;
         };
 
         init();
     </script>
 </body>
 </html>
-
